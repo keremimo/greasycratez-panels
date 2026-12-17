@@ -1,0 +1,6 @@
+# Effect folder, GitHub repository, release tag. tools/fetch.sh gets exactly these; a panel is made for that release.
+Wubz      GreasyCratez/Wubz      v0.1.0
+Squashz   GreasyCratez/Squashz   v0.2.0
+Vinylz    GreasyCratez/Vinylz    v0.1.2
+GenLoss   GreasyCratez/GenLoss   v0.3.1
+Phatz     GreasyCratez/Phatz     v0.1.1

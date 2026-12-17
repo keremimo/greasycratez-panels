@@ -1,0 +1,37 @@
+{
+  "name": "Wubz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Wubz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Wubz",
+    "name": "Wubz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Vol"},
+    {"index": 1, "name": "Blend"},
+    {"index": 2, "name": "Resonance"},
+    {"index": 3, "name": "Rate"},
+    {"index": 4, "name": "Range"},
+    {"index": 5, "name": "Exp Mode", "steps": 2},
+    {"index": 6, "name": "Tap Div", "steps": 2},
+    {"index": 7, "name": "Shape", "steps": 2},
+    {"index": 8, "name": "Tap", "steps": 1},
+    {"index": 9, "name": "Engage", "steps": 1},
+    {"index": 10, "name": "Exp"},
+    {"index": 11, "name": "Exp In", "steps": 1},
+    {"index": 12, "name": "Sync", "steps": 1},
+    {"index": 13, "name": "Drive"},
+    {"index": 14, "name": "Width"},
+    {"index": 15, "name": "Step"},
+    {"index": 16, "name": "Drift"},
+    {"index": 17, "name": "Scream"},
+    {"index": 18, "name": "Kick"},
+    {"index": 19, "name": "Warp"},
+    {"index": 20, "name": "Starve"},
+    {"index": 21, "name": "Poles", "steps": 2},
+    {"index": 22, "name": "Bend", "steps": 1}
+  ]
+}

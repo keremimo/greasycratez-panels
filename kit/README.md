@@ -1,0 +1,28 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Writing a panel
+
+1. Add the effect and its newest release tag to `effects.txt`, then `make fetch`. Use the tag, not the default branch:
+   a repository's `main` can be older than its release.
+2. Make `panels/<Effect>/panel.cpp`. `panels/Wubz/panel.cpp` is a short one to start from.
+   - An enum of the parameters in the effect's own order (`src/*_params.h`), `Params` last. A handle is the index.
+   - A `Theme`: the colours and knob from the effect's `tools/make_skin.py`, the board's from `tools/bent_spec.py`.
+   - The pages: up to four rows of three controls, with each row's share of the height.
+   - A `Spec`, and `KIT_PANEL(spec)`.
+3. `make json`, then `make test PANELS=<Effect>` and `make pictures PANELS=<Effect>`. Look at every picture.
+
+| Control | For |
+|---|---|
+| `knob` | a continuous value |
+| `choice` | two or three words |
+| `list` | more positions: shows the effect's word for the one picked |
+| `toggle` | on / off |
+| `foot` | a footswitch, with a lamp or without |
+
+A page is `Side::Face` (the pedal), `Dark`, `Board` (the bends) or `Dips` (sixteen switches from the Spec). It can have
+a `banner`, a picture above its rows, and a `backdrop` behind them. Draw only what the parameters say, with the effect's
+own formula. `programs` gives the wheel the effect's programs.
+
+A row of 54 pixels or more shows every knob's value; a lower one shows only the row in hand's.
+
+A parameter that does not belong on the panel goes in `panels/<Effect>/left-out.txt` with its reason. Anything else
+missing, or shown twice, fails `make check`. `picture-steps.txt` sets values for the pictures.

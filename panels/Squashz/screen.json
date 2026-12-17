@@ -1,0 +1,35 @@
+{
+  "name": "Squashz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Squashz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Sqsz",
+    "name": "Squashz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Output"},
+    {"index": 2, "name": "Sensitivity"},
+    {"index": 3, "name": "Effect On", "steps": 1},
+    {"index": 4, "name": "Blend"},
+    {"index": 5, "name": "Attack"},
+    {"index": 6, "name": "Release"},
+    {"index": 7, "name": "Knee"},
+    {"index": 8, "name": "Mode", "steps": 1},
+    {"index": 9, "name": "Auto", "steps": 1},
+    {"index": 10, "name": "Bright"},
+    {"index": 11, "name": "SC HPF"},
+    {"index": 12, "name": "Link"},
+    {"index": 13, "name": "Pump"},
+    {"index": 14, "name": "Starve"},
+    {"index": 15, "name": "Ripple"},
+    {"index": 16, "name": "Gasp"},
+    {"index": 17, "name": "Crush"},
+    {"index": 18, "name": "Hiss"},
+    {"index": 19, "name": "Chip", "steps": 2},
+    {"index": 20, "name": "Bend", "steps": 1}
+  ]
+}

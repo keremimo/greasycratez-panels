@@ -1,0 +1,7 @@
+LFO View: which LFO the MPC skin's face shows; the panel shows both
+Open List: which pick-list the MPC skin has open
+Patch: the same list as the programs, which PATCH's wheel picks
+Shelf: which patches the MPC skin's PATCH page lists
+Patch Prev: the wheel on PATCH
+Patch Next: the wheel on PATCH
+Randomize: Push on PATCH
