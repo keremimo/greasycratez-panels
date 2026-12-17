@@ -1,0 +1,33 @@
+{
+  "name": "Weepz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Weepz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Weep",
+    "name": "Weepz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Voices", "steps": 2},
+    {"index": 2, "name": "Rate"},
+    {"index": 3, "name": "Depth"},
+    {"index": 4, "name": "Sorrow"},
+    {"index": 5, "name": "Wobble"},
+    {"index": 6, "name": "Spread"},
+    {"index": 7, "name": "Tone"},
+    {"index": 8, "name": "Mix"},
+    {"index": 9, "name": "Xtal"},
+    {"index": 10, "name": "Finger"},
+    {"index": 11, "name": "Regen"},
+    {"index": 12, "name": "Leak"},
+    {"index": 13, "name": "Starve"},
+    {"index": 14, "name": "Square"},
+    {"index": 15, "name": "Wiring", "steps": 2},
+    {"index": 16, "name": "Bend", "steps": 1},
+    {"index": 17, "name": "Engage", "steps": 1},
+    {"index": 18, "name": "Patch", "steps": 2}
+  ]
+}

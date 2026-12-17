@@ -1,0 +1,34 @@
+{
+  "name": "Skullcrushz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Skullcrushz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "SkCr",
+    "name": "Skullcrushz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Smash"},
+    {"index": 2, "name": "Body"},
+    {"index": 3, "name": "Tone"},
+    {"index": 4, "name": "Gate"},
+    {"index": 5, "name": "Mix"},
+    {"index": 6, "name": "Weapon", "steps": 2},
+    {"index": 7, "name": "Bias"},
+    {"index": 8, "name": "Live Meter", "steps": 1},
+    {"index": 9, "name": "Meter"},
+    {"index": 10, "name": "Rectify"},
+    {"index": 11, "name": "Chatter"},
+    {"index": 12, "name": "Block"},
+    {"index": 13, "name": "Caw"},
+    {"index": 14, "name": "Finger"},
+    {"index": 15, "name": "Mud"},
+    {"index": 16, "name": "Rails", "steps": 2},
+    {"index": 17, "name": "Bend", "steps": 1},
+    {"index": 18, "name": "Engage", "steps": 1},
+    {"index": 19, "name": "Patch", "steps": 2}
+  ]
+}

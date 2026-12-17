@@ -1,0 +1,35 @@
+{
+  "name": "Shadowz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Shadowz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Shdz",
+    "name": "Shadowz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Time"},
+    {"index": 2, "name": "Span"},
+    {"index": 3, "name": "Filter"},
+    {"index": 4, "name": "Mode", "steps": 2},
+    {"index": 5, "name": "Preset", "steps": 5},
+    {"index": 6, "name": "Recall", "steps": 1},
+    {"index": 7, "name": "Save", "steps": 1},
+    {"index": 8, "name": "Engage", "steps": 1},
+    {"index": 9, "name": "Width"},
+    {"index": 10, "name": "Sync", "steps": 1},
+    {"index": 11, "name": "Exp To", "steps": 3},
+    {"index": 12, "name": "Exp"},
+    {"index": 13, "name": "Umbra"},
+    {"index": 14, "name": "Penumbra"},
+    {"index": 15, "name": "Dusk"},
+    {"index": 16, "name": "Flare"},
+    {"index": 17, "name": "Gnomon"},
+    {"index": 18, "name": "Zenith"},
+    {"index": 19, "name": "Hours", "steps": 2},
+    {"index": 20, "name": "Bend", "steps": 1}
+  ]
+}

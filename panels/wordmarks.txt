@@ -1,0 +1,66 @@
+Backspinz:Barlow-BlackItalic.ttf:30:0:ABCIKNPSZ
+Bathhouse:Jura-VF.ttf@700:25:0:ABEHOSTU
+BipolarFeedback:Barlow-BlackItalic.ttf:30:0:ABILOPR
+Bitbratz:Silkscreen-Bold.ttf:25:0:ABIRTZ
+Bugz:ArchivoBlack-Regular.ttf:30:0:BGUZ
+Chirpz:ArchivoBlack-Regular.ttf:30:0:CHIPRZ
+Choruz:Jura-VF.ttf@700:30:0:CHORUZ
+Corruptz:Jura-VF.ttf@700:29:0:COPRTUZ
+Crushz:ArchivoBlack-Regular.ttf:30:0:CHRSUZ
+DeadStarz:Rye-Regular.ttf:23:0: ADERSTZ
+DownBad:Montserrat-VF.ttf@800:26:0:ABDNOW
+FoundAndLost:ArchivoBlack-Regular.ttf:18:0: &DFLNOSTU
+Foxhole:Jura-VF.ttf@700:30:0:EFHLOX
+Gatez:Jura-VF.ttf@700:30:0:AEGTZ
+Ghostz:Jura-VF.ttf@700:30:0:GHOSTZ
+Goldz:ArchivoBlack-Regular.ttf:30:0:DGLOZ
+Grazerz:Bangers-Regular.ttf:30:0:AEGRZ
+Growlz:ArchivoBlack-Regular.ttf:25:0:GLORWZ
+Grudgez:Montserrat-VF.ttf@800:30:0:DEGRUZ
+Hauntz:Rye-Regular.ttf:30:0:AHNTUZ
+HiddenMessagez:Barlow-BlackItalic.ttf:19:0: ADEGHIMNSZ
+Howlz:ArchivoBlack-Regular.ttf:30:0:HLOWZ
+Junkz:Bangers-Regular.ttf:30:0:JKNUZ
+Knockz:Jura-VF.ttf@700:30:0:CKNOZ
+Loopsy:Montserrat-VF.ttf@800:28:0:LOPSY
+LostHabits:Montserrat-VF.ttf@800:22:0: ABHILOST
+Minicosm:Montserrat-VF.ttf@800:28:0:CIMNOS
+Moonwalkz:Montserrat-VF.ttf@800:21:0:AKLMNOWZ
+Netherworld:Jura-VF.ttf@700:21:0:DEHLNORTW
+NightTerrorz:Barlow-BlackItalic.ttf:22:0: EGHINORTZ
+Numbat:ArchivoBlack-Regular.ttf:30:0:ABMNTU
+OilSlickz:Montserrat-VF.ttf@800:27:0: CIKLOSZ
+OldHabits:Montserrat-VF.ttf@800:24:0: ABDHILOST
+Overtimez:Jura-VF.ttf@700:28:0:EIMORTVZ
+Puddlez:Montserrat-VF.ttf@800:30:0:DELPUZ
+RainDropletz:ArchivoBlack-Regular.ttf:18:0:ADEILNOPRTZ
+Relapse:Jura-VF.ttf@700:30:0:AELPRS
+Riftz:ArchivoBlack-Regular.ttf:30:0:FIRTZ
+Rockz:Bangers-Regular.ttf:30:0:CKORZ
+RodentDrive:ArchivoBlack-Regular.ttf:30:0:DENORT
+Scrubz:ArchivoBlack-Regular.ttf:30:0:BCRSUZ
+Shadowz:ArchivoBlack-Regular.ttf:22:0:ADHOSWZ
+Sinewz:ArchivoBlack-Regular.ttf:30:0:EINSWZ
+Skullcrushz:Barlow-BlackItalic.ttf:24:0:CHKLRSUZ
+Slicez:Jura-VF.ttf@700:30:0:CEILSZ
+Springz:Montserrat-VF.ttf@800:30:0:GINPRSZ
+Squashz:Jura-VF.ttf:24:1:squashz
+Squealz:Bangers-Regular.ttf:30:0:AELQSUZ
+Stutterz:Barlow-BlackItalic.ttf:30:0:ERSTUZ
+Swayz:Bangers-Regular.ttf:30:0:ASWYZ
+Swellz:Montserrat-VF.ttf@800:30:0:ELSWZ
+Swoopz:ArchivoBlack-Regular.ttf:30:0:OPSWZ
+Tallyz:Montserrat-VF.ttf@800:30:0:ALTYZ
+Tapewormz:Barlow-BlackItalic.ttf:28:0:AEMOPRTWZ
+TheLostHertz:Silkscreen-Bold.ttf:15:0: EHLORSTZ
+TireFirez:Barlow-BlackItalic.ttf:30:0: EFIRTZ
+Tralalaz:Silkscreen-Bold.ttf:24:0:ALRTZ
+Triadz:Montserrat-VF.ttf@800:30:0:ADIRTZ
+Twinz:Montserrat-VF.ttf@800:30:0:INTWZ
+Vulturez:ArchivoBlack-Regular.ttf:26:0:ELRTUVZ
+Warpz:Montserrat-VF.ttf@800:30:0:APRWZ
+Weepz:Barlow-BlackItalic.ttf:30:0:EPWZ
+Widez:Jura-VF.ttf@700:30:0:DEIWZ
+Wobblez:Bangers-Regular.ttf:30:0:BELOWZ
+Wubz:ArchivoBlack-Regular.ttf:24:0:WUBZ
+Yakz:Bangers-Regular.ttf:30:0:AKYZ

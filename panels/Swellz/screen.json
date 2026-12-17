@@ -1,0 +1,34 @@
+{
+  "name": "Swellz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Swellz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Swlz",
+    "name": "Swellz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Control"},
+    {"index": 2, "name": "Length"},
+    {"index": 3, "name": "Vol"},
+    {"index": 4, "name": "Tone"},
+    {"index": 5, "name": "Switch", "steps": 11},
+    {"index": 6, "name": "Mode", "steps": 2},
+    {"index": 7, "name": "Speed"},
+    {"index": 8, "name": "Sync", "steps": 7},
+    {"index": 9, "name": "Age"},
+    {"index": 10, "name": "Width"},
+    {"index": 11, "name": "Engage", "steps": 1},
+    {"index": 12, "name": "Motor"},
+    {"index": 13, "name": "Bias"},
+    {"index": 14, "name": "Gap"},
+    {"index": 15, "name": "Erase"},
+    {"index": 16, "name": "Scrape"},
+    {"index": 17, "name": "Bleed"},
+    {"index": 18, "name": "Var", "steps": 2},
+    {"index": 19, "name": "Bend", "steps": 1}
+  ]
+}

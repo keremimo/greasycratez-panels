@@ -1,0 +1,35 @@
+{
+  "name": "Gatez Panel",
+  "author": "Kerem Kilic (Ellic Studio); Gatez and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Gatz",
+    "name": "Gatez",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "E.Level"},
+    {"index": 2, "name": "Pre EQ"},
+    {"index": 3, "name": "Time"},
+    {"index": 4, "name": "Mode", "steps": 5},
+    {"index": 5, "name": "Effect On", "steps": 1},
+    {"index": 6, "name": "Shape", "steps": 3},
+    {"index": 7, "name": "Hold"},
+    {"index": 8, "name": "Threshold"},
+    {"index": 9, "name": "Snap"},
+    {"index": 10, "name": "Pre-Delay"},
+    {"index": 11, "name": "Width"},
+    {"index": 12, "name": "Lo Cut"},
+    {"index": 13, "name": "Crush"},
+    {"index": 14, "name": "Drift"},
+    {"index": 15, "name": "Feed"},
+    {"index": 16, "name": "Leak"},
+    {"index": 17, "name": "Chatter"},
+    {"index": 18, "name": "Tilt"},
+    {"index": 19, "name": "Chip", "steps": 2},
+    {"index": 20, "name": "Bend", "steps": 1}
+  ]
+}

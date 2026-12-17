@@ -1,0 +1,35 @@
+{
+  "name": "NightTerrorz Panel",
+  "author": "Kerem Kilic (Ellic Studio); NightTerrorz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "NtTz",
+    "name": "Night Terrorz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Time"},
+    {"index": 2, "name": "Taps", "steps": 3},
+    {"index": 3, "name": "Pattern", "steps": 2},
+    {"index": 4, "name": "Feedback"},
+    {"index": 5, "name": "Drift"},
+    {"index": 6, "name": "Dark"},
+    {"index": 7, "name": "Nebula"},
+    {"index": 8, "name": "Spread"},
+    {"index": 9, "name": "Mix"},
+    {"index": 10, "name": "Sync", "steps": 1},
+    {"index": 11, "name": "Walk"},
+    {"index": 12, "name": "Sweat"},
+    {"index": 13, "name": "Terror"},
+    {"index": 14, "name": "Gasp"},
+    {"index": 15, "name": "Finger"},
+    {"index": 16, "name": "Haze"},
+    {"index": 17, "name": "Diode", "steps": 2},
+    {"index": 18, "name": "Bend", "steps": 1},
+    {"index": 19, "name": "Engage", "steps": 1},
+    {"index": 20, "name": "Patch", "steps": 2}
+  ]
+}

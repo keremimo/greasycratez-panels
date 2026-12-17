@@ -146,7 +146,7 @@ struct Canvas {
 
 // --- What a panel says about itself ---
 
-constexpr int most_params = 128;
+constexpr int most_params = 512; // the host's limit (sdk/docs/companions.md)
 
 // Everything a picture depends on. Two draws with the same Shown are the same picture.
 struct Shown {
@@ -174,20 +174,29 @@ struct Ink { uint32_t hi, lo;       // the page's colour, top and bottom
              uint32_t text, soft;   // names; captions and lines
              uint32_t pick, on_pick; }; // what is picked or lit, and the text on it
 struct Board { uint32_t hi, lo, card, line, dim, copper, bend; };
+// What is painted on a Face page behind its last row: a filled band, a dome from the bottom edge, three lines over the
+// row, rings round its middle; or a frame round the page.
+enum class Art : uint8_t { None, Band, Dome, Lines, Rings, Frame };
 struct Theme {
     Ink face, dark;
     Board board;
     Knobs knobs;
     uint32_t led;
+    // The wordmark between the footswitches, if a page has one: its letters, their colour and the edge round them.
+    const Font* word = nullptr;
+    uint32_t word_ink = 0, word_edge = 0;
+    Art art = Art::None;
+    uint32_t art_a = 0, art_b = 0;
 };
 
-enum class Kind : uint8_t { None, Knob, Choice, List, Switch, Foot };
+enum class Kind : uint8_t { None, Knob, Choice, List, Switch, Foot, Mark };
 struct Control {
     Kind kind = Kind::None;
     int handle = -1;
     const char* label = "";
     const char* options[3] {};
-    bool led = false; // Foot: has a lamp that shows it is on
+    bool led = false;   // Foot: has a lamp that shows it is on
+    bool lit_off = false; // ... or that it is off: a switch that bypasses when on
 };
 constexpr Control none() { return {}; }
 constexpr Control knob(int h, const char* l) { return {Kind::Knob, h, l, {}, false}; }
@@ -197,6 +206,11 @@ constexpr Control choice(int h, const char* l, const char* a, const char* b, con
 constexpr Control list(int h, const char* l) { return {Kind::List, h, l, {}, false}; }
 constexpr Control toggle(int h, const char* l) { return {Kind::Switch, h, l, {}, false}; }
 constexpr Control foot(int h, const char* l, bool led) { return {Kind::Foot, h, l, {}, led}; }
+
+constexpr Control foot_off(int h, const char* l) { return {Kind::Foot, h, l, {}, true, true}; }
+// The effect's name in Theme::word's letters, one or two lines ("NIGHT\nTERRORZ").
+constexpr Control wordmark_of(const char* l) { return {Kind::Mark, -1, l, {}, false}; }
+constexpr bool turns(const Control& c) { return c.kind != Kind::None && c.kind != Kind::Mark; }
 
 enum class Side : uint8_t { Face, Dark, Board, Dips };
 struct Area { int x, y, w, h; };
@@ -214,9 +228,10 @@ struct Page {
     int banner_height = 0;     // its share
     Backdrop backdrop = nullptr; // over the page's colour, under the controls
     bool programs = false;     // the wheel picks the plug-in's program; the one row stays in hand
+    int bars = -1, bar_count = 0; // in place of a banner: this many parameters from `bars` on, as bars
 };
-struct Dip { int handle; const char* legend; const char* note; const char* off = "OFF"; const char* on = "ON"; };
-struct Status { int led; int word; }; // the strip's top line: a lamp (-1 none) and a parameter's text (-1 none)
+struct Dip { int handle; /* -1: no switch there */ const char* legend; const char* note; const char* off = "OFF"; const char* on = "ON"; };
+struct Status { int led; int word; bool lit_off = false; }; // the strip's top line: a lamp (-1 none) and a parameter's text (-1 none)
 struct Spec {
     const Theme* theme;
     const Page* pages;
@@ -224,9 +239,17 @@ struct Spec {
     int params;
     int push;                  // the switch Push flips
     Status status[2];
-    const Dip* dips = nullptr; // sixteen
+    const Dip* dips = nullptr; // sixteen, two banks of eight; a second bank with no switch is not drawn
     const char* banks[2] {"", ""};
+    int jump = 1;              // pages Shift + Minus / Plus turns
 };
+// The next switch there is from `at`, `by` switches on.
+inline int step_dip(const Dip* dips, int at, int by) {
+    for (int n = std::abs(by); n; --n)
+        for (int to = at + (by > 0 ? 1 : -1); to >= 0 && to < 16; to += by > 0 ? 1 : -1)
+            if (dips[to].handle >= 0) { at = to; break; }
+    return at;
+}
 
 // --- Controls ---
 
@@ -319,7 +342,7 @@ inline void draw_words(Canvas& g, const Shown& s, const Control& c, Area at, con
 
 inline void draw_foot(Canvas& g, const Shown& s, const Theme& t, const Control& c, const Ink& ink, Area at, bool focused, int pot) {
     const int cx = at.x + at.w / 2;
-    const bool labelled = at.h >= 38;
+    const bool labelled = at.h >= 36;
     const int below = labelled ? small.height : 0;
     const float r = std::clamp(float(at.h - below - 5) / 2, 8.0f, 17.0f);
     const float fy = float(at.y) + (float(at.h - below) - 2 * r) / 2 + r;
@@ -334,7 +357,7 @@ inline void draw_foot(Canvas& g, const Shown& s, const Theme& t, const Control& 
         }
     g.ring(float(cx), fy, cap * 0.62f, 1.0f, rgb(150, 148, 156));
     if (focused) g.ring(float(cx), fy, r + 3.5f, 1.2f, ink.text, 0.6f);
-    if (c.led) lamp(g, float(cx) + (cx > g.w() / 2 ? r + 15 : -r - 15), fy, t.led, s.on(c.handle));
+    if (c.led) lamp(g, float(cx) + (cx > g.w() / 2 ? r + 15 : -r - 15), fy, t.led, s.on(c.handle) != c.lit_off);
     if (pot >= 0) mark(g, float(cx) + (pot >= 64 ? r + 5 : -r - 5), fy - r);
     if (labelled && c.label[0]) { // on a plate of the page's colour: a panel may draw behind its footswitches
         const int tw = std::min(g.width(c.label, small), at.w - 4) + 8, ty = at.y + at.h - small.height - 1;
@@ -343,14 +366,32 @@ inline void draw_foot(Canvas& g, const Shown& s, const Theme& t, const Control& 
     }
 }
 
+inline void draw_word(Canvas& g, const Theme& t, const char* name, Area at) {
+    if (!t.word) return;
+    char lines[2][32] {};
+    const char* cut = std::strchr(name, '\n');
+    std::snprintf(lines[0], sizeof(lines[0]), "%.*s", cut ? int(cut - name) : 31, name);
+    if (cut) std::snprintf(lines[1], sizeof(lines[1]), "%s", cut + 1);
+    const int n = cut ? 2 : 1, pitch = t.word->ascent + 2, cx = at.x + at.w / 2;
+    for (int i = 0; i < n; ++i) {
+        const int x = cx - g.width(lines[i], *t.word) / 2, top = at.y + at.h / 2 - (n * pitch) / 2 + i * pitch - 1;
+        if (t.word_edge != t.word_ink)
+            for (int dy = -2; dy <= 2; ++dy)
+                for (int dx = -2; dx <= 2; ++dx) if (dx * dx + dy * dy <= 5) g.text(x + dx, top + dy, lines[i], t.word_edge, *t.word);
+    }
+    for (int i = 0; i < n; ++i)
+        g.text(cx - g.width(lines[i], *t.word) / 2, at.y + at.h / 2 - (n * pitch) / 2 + i * pitch - 1, lines[i], t.word_ink, *t.word);
+}
+
 // A control on the pedal's face or a dark page.
 inline void draw_control(Canvas& g, const Shown& s, const Theme& t, const Control& c, const Ink& ink, Area at, bool focused, int pot) {
     const int cx = at.x + at.w / 2;
     switch (c.kind) {
     case Kind::None: return;
+    case Kind::Mark: draw_word(g, t, c.label, at); return;
     case Kind::Foot: draw_foot(g, s, t, c, ink, at, focused, pot); return;
     case Kind::Knob: {
-        const bool roomy = at.h >= 54;
+        const bool roomy = at.h >= 53;
         const int below = label.height + (roomy ? value.height : 0);
         const float r = std::clamp(float(at.h - below - 5) / 2, 8.0f, 25.0f), ky = float(at.y) + (float(at.h - below) - 2 * r) / 2 + r + 0.5f;
         draw_cap(g, t.knobs, float(cx), ky, r, s.value[c.handle]);
@@ -375,7 +416,8 @@ inline void draw_control(Canvas& g, const Shown& s, const Theme& t, const Contro
         const int ph = 19, block = label.height + 2 + ph + 5;
         const int top = at.y + (at.h - block) / 2, py = top + label.height + 2;
         g.fit(cx, top, c.label, ink.text, label, at.w - 4);
-        g.rrect(float(at.x + 5), float(py), float(at.w - 10), float(ph), 4, focused ? ink.pick : mix(ink.lo, black, 0.35f));
+        const bool dark_text = ((ink.text >> 8) & 255) < 128; // a field the value reads on: lighter than a light face, darker than a dark one
+        g.rrect(float(at.x + 5), float(py), float(at.w - 10), float(ph), 4, focused ? ink.pick : dark_text ? mix(ink.hi, white, 0.45f) : mix(ink.lo, black, 0.35f));
         g.rrect(float(at.x + 5), float(py), float(at.w - 10), float(ph), 4, ink.soft, 0.6f, 1);
         g.fit(cx, py + (ph - value.height) / 2, s.text[c.handle], focused ? ink.on_pick : ink.text, value, at.w - 18);
         const int bx = at.x + 9, bw = at.w - 18, by = py + ph + 3;
@@ -399,7 +441,7 @@ inline void draw_control(Canvas& g, const Shown& s, const Theme& t, const Contro
 
 // The bent board: each control on a dark card, black knobs with an arc, the bend lever.
 inline void draw_bent(Canvas& g, const Shown& s, const Theme& t, const Control& c, Area at, bool focused, int pot) {
-    if (c.kind == Kind::None) return;
+    if (!turns(c)) return;
     const Board& b = t.board;
     const Ink ink {b.hi, b.lo, white, b.dim, b.bend, white};
     const float x = float(at.x + 3), y = float(at.y + 2), w = float(at.w - 6), h = float(at.h - 4);
@@ -422,17 +464,17 @@ inline void draw_bent(Canvas& g, const Shown& s, const Theme& t, const Control& 
         return;
     }
     if (c.kind == Kind::Switch) {
-        const bool lit = s.on(c.handle);
-        const float lx = x + w - 26, mid = y + h / 2;
+        const bool lit = s.on(c.handle), narrow = w < 130;
+        const float lx = x + w - (narrow ? 20.0f : 26.0f), mid = y + h / 2;
         const int left = int(x) + 10, top = int(mid) - (value.height + small.height) / 2;
         g.text(left, top, c.label, white, value);
-        g.text(left, top + value.height, lit ? "up: bent" : "down: stock", b.dim, small);
+        g.text(left, top + value.height, narrow ? (lit ? "bent" : "stock") : lit ? "up: bent" : "down: stock", b.dim, small);
         g.rrect(lx - 12, y + 6, 24, h - 12, 5, rgb(44, 44, 48));
         const float lever = lit ? mid - 12 : mid + 12;
         g.line(lx, mid, lx, lever, 4, rgb(190, 190, 198));
         g.disc(lx, lever, 5, rgb(236, 236, 242));
-        lamp(g, lx - 24, mid, rgb(255, 60, 50), lit);
-        if (pot >= 0) mark(g, lx + 16, pot >= 64 ? mid - 12 : mid + 12);
+        lamp(g, narrow ? lx - 22 : lx - 24, narrow ? mid - 12 : mid, rgb(255, 60, 50), lit);
+        if (pot >= 0) mark(g, lx + (narrow ? 15.0f : 16.0f), pot >= 64 ? mid - 12 : mid + 12);
         return;
     }
     const int top = int(y + h / 2) - (small.height + 24) / 2;
@@ -441,6 +483,50 @@ inline void draw_bent(Canvas& g, const Shown& s, const Theme& t, const Control& 
 }
 
 // --- Pages ---
+
+inline void draw_art(Canvas& g, const Theme& t, int top, int bottom) {
+    const int w = g.w();
+    switch (t.art) {
+    case Art::None: return;
+    case Art::Band:
+        g.fill(0, top, w, bottom - top + 1, t.art_a);
+        g.fill(0, top, w, 2, t.art_b);
+        return;
+    case Art::Dome: {
+        const float rise = float(bottom - top - 2), r = (rise * rise + 150.0f * 150.0f) / (2 * rise);
+        g.disc(float(w) / 2, float(bottom) - rise + r, r, t.art_a);
+        for (int i = 1; i < 4; ++i) g.ring(float(w) / 2, float(bottom) - rise + r, r - float(i) * 9, 1.2f, t.art_b, 0.5f);
+        return;
+    }
+    case Art::Lines:
+        for (int i = 0; i < 3; ++i) g.fill(0, top - 2 + i * 4, w, 2, i == 1 ? t.art_b : t.art_a);
+        return;
+    case Art::Rings:
+        for (int i = 0; i < 5; ++i) g.ring(float(w) / 2, float(top + bottom) / 2, 30 + float(i) * 11, 1.4f, i % 2 ? t.art_b : t.art_a, 0.75f - float(i) * 0.13f);
+        return;
+    case Art::Frame:
+        for (int i = 0; i < 3; ++i) {
+            const uint32_t c = i == 1 ? t.art_a : t.art_b;
+            g.fill(i, i, w - 2 * i, 1, c);
+            g.fill(i, g.h() - 1 - i, w - 2 * i, 1, c);
+            g.fill(i, i, 1, g.h() - 2 * i, c);
+            g.fill(w - 1 - i, i, 1, g.h() - 2 * i, c);
+        }
+        return;
+    }
+}
+
+// One bar per parameter, as high as its value; the ones on the row in hand are lit.
+inline void draw_bars(Canvas& g, const Shown& s, const Page& pg, const Ink& ink, Area at) {
+    const int x = at.x + 10, y = at.y + 3, w = at.w - 20, h = at.h - 7, n = pg.bar_count;
+    g.rrect(float(x), float(y), float(w), float(h), 4, mix(ink.lo, black, 0.45f));
+    for (int i = 0; i < n; ++i) {
+        const int left = x + 4 + i * (w - 8) / n, right = x + 4 + (i + 1) * (w - 8) / n, high = std::max(1, int(std::lround(s.value[pg.bars + i] * float(h - 8))));
+        bool lit = false;
+        for (const Control& c : pg.row[s.row]) lit |= turns(c) && c.handle == pg.bars + i;
+        g.fill(left + 2, y + h - 4 - high, right - left - 4, high, ink.pick, lit ? 1.0f : 0.5f);
+    }
+}
 
 struct Panel {
     const sample_companion_host_t* host;
@@ -477,10 +563,16 @@ inline void draw_tabs(Canvas& g, const Spec& spec, const Shown& s, int page) {
     if (pg.push >= 0 && !pg.programs) { // the module this page is for, and that Push switches it
         const bool lit = s.on(pg.push);
         lamp(g, float(pw + 18), 9, spec.theme->led, lit);
-        g.text(pw + 28, ty, lit ? "ON" : "OFF", lit ? ink.text : soft, small);
+        const char* name = ""; // said too, when it is not simply the page's own switch
+        for (int r = 0; r < pg.rows; ++r)
+            for (const Control& c : pg.row[r]) if (c.kind == Kind::Switch && c.handle == pg.push && !std::strstr(c.label, "ON")) name = c.label;
+        char word[48];
+        std::snprintf(word, sizeof(word), "%s%s%s", name, name[0] ? " " : "", lit ? "ON" : "OFF");
+        g.text(pw + 28, ty, word, lit ? ink.text : soft, small);
     }
+    const float pitch = std::min(11.0f, float(g.w() - pw - (pg.push >= 0 && !pg.programs ? 84 : 36)) / float(std::max(1, spec.page_count - 1)));
     for (int i = 0; i < spec.page_count; ++i)
-        g.disc(float(g.w() - 12 - (spec.page_count - 1 - i) * 11), 9, i == page ? 3.2f : 2.0f, i == page ? pick : soft);
+        g.disc(float(g.w() - 12) - float(spec.page_count - 1 - i) * pitch, 9, i == page ? 3.2f : 2.0f, i == page ? pick : soft);
 }
 
 inline void draw_strip_line(Canvas& g, const Spec& spec, const Shown& s, int page) {
@@ -497,7 +589,7 @@ inline void draw_strip_line(Canvas& g, const Spec& spec, const Shown& s, int pag
             g.text(x, ty, s.text[st.word], board ? white : ink.text, small);
             x -= 9;
         }
-        if (st.led >= 0) { lamp(g, float(x - 3), 9, spec.theme->led, s.on(st.led)); x -= 16; }
+        if (st.led >= 0) { lamp(g, float(x - 3), 9, spec.theme->led, s.on(st.led) != st.lit_off); x -= 16; }
     }
 }
 
@@ -505,16 +597,19 @@ inline void draw_dips(Canvas& g, const Spec& spec, const Shown& s, int top, bool
     const Ink& ink = spec.theme->face;
     constexpr uint32_t red = rgb(204, 52, 46), red_hi = rgb(226, 82, 72), slot = rgb(110, 22, 22), focus = rgb(255, 170, 40);
     const int w = g.w(), h = g.h() - top, margin = 8, gap = 10, bank = (w - 2 * margin - gap) / 2;
+    int banks = 1;
+    for (int i = 8; i < 16; ++i) if (spec.dips[i].handle >= 0) banks = 2;
     const bool legends = !compact && h >= 170;
     const float pitch = float(bank) / 8;
     const int legend_bottom = top + 60, block = legends ? top + 64 : top + 6, bh = 48;
-    for (int b = 0; b < 2; ++b) {
-        const int bx = margin + b * (bank + gap);
+    for (int b = 0; b < banks; ++b) {
+        const int bx = banks == 1 ? (w - bank) / 2 : margin + b * (bank + gap);
         g.rrect(float(bx) + 1, float(block) + 2, float(bank), float(bh), 5, black, 0.35f);
         g.rrect(float(bx), float(block), float(bank), float(bh), 5, red);
         g.rrect(float(bx), float(block), float(bank), float(bh), 5, red_hi, 0.8f, 1);
         for (int i = 0; i < 8; ++i) {
             const int n = b * 8 + i;
+            if (spec.dips[n].handle < 0) continue;
             const float sx = float(bx) + pitch * float(i) + 2.5f, sw = pitch - 5, sy = float(block + 6), sh = float(bh - 12);
             g.rrect(sx, sy, sw, sh, 2, slot);
             const float ky = s.on(spec.dips[n].handle) ? sy + sh / 2 : sy + 1; // off is up, as on the pedal
@@ -556,7 +651,9 @@ inline void draw_page(const Spec& spec, const Shown& s, const sample_screen_fram
         int sum = pg.banner_height;
         for (int r = 0; r < pg.rows; ++r) { y[r] = top + sum * avail / total; sum += pg.height[r]; }
         y[pg.rows] = g.h() - (pg.side == Side::Board ? 4 : 1);
+        if (pg.side == Side::Face) draw_art(g, t, y[pg.rows - 1], g.h() - 1);
         if (pg.backdrop) pg.backdrop(g, s, y, pg.rows);
+        if (pg.bar_count) draw_bars(g, s, pg, ink, {0, top, w, y[0] - top});
         if (pg.banner) pg.banner(g, s, {0, top, w, y[0] - top});
     }
     if (compact) draw_strip_line(g, spec, s, s.page);
@@ -568,12 +665,14 @@ inline void draw_page(const Spec& spec, const Shown& s, const sample_screen_fram
         if (focused && !compact && pg.rows > 1 && pg.side != Side::Board) g.rrect(0, float(y[r] + 3), 3, float(y[r + 1] - y[r] - 6), 1.5f, ink.pick);
         for (int c = 0; c < 3; ++c) {
             const Control& ctl = pg.row[r][c];
-            const int pot = focused && ctl.kind != Kind::None && s.pots[c] >= 0 && !s.live[c] ? s.pots[c] : -1;
+            const int pot = focused && turns(ctl) && s.pots[c] >= 0 && !s.live[c] ? s.pots[c] : -1;
             Area at {c * w / 3, y[r], (c + 1) * w / 3 - c * w / 3, y[r + 1] - y[r]};
             if (pg.side == Side::Board) {
                 if (c == 1 && pg.row[r][2].kind == Kind::None) at.w = w - at.x; // the bend card takes the rest of its row
                 draw_bent(g, s, t, ctl, at, focused, pot);
             } else {
+                // A list whose text is too long for its column takes an empty one beside it.
+                if (ctl.kind == Kind::List && c < 2 && pg.row[r][c + 1].kind == Kind::None && g.width(s.text[ctl.handle], small) > at.w - 24) at.w += w / 3;
                 at.x += 4;
                 at.w -= 6;
                 draw_control(g, s, t, ctl, ink, at, focused, pot);
@@ -636,7 +735,7 @@ template <const Spec& spec> struct Companion {
         const Page& pg = spec.pages[p.page];
         switch (in->kind) {
         case SAMPLE_SCREEN_STEP:
-            p.page = std::clamp(p.page + (in->value > 0 ? 1 : -1), 0, spec.page_count - 1);
+            p.page = std::clamp(p.page + (in->value > 0 ? 1 : -1) * (in->shift ? spec.jump : 1), 0, spec.page_count - 1);
             if (spec.pages[p.page].rows) p.row = std::min(p.row, spec.pages[p.page].rows - 1); // DIPS keeps the row
             return true;
         case SAMPLE_SCREEN_WHEEL:
@@ -647,7 +746,7 @@ template <const Spec& spec> struct Companion {
                     p.asked = next, p.asked_from = now.current;
                     p.host->select_program(p.host->host, next);
                 }
-            } else if (pg.side == Side::Dips) p.dip = std::clamp(p.dip + in->value, 0, 15);
+            } else if (pg.side == Side::Dips) p.dip = step_dip(spec.dips, p.dip, in->value);
             else p.row = std::clamp(p.row + in->value, 0, pg.rows - 1);
             return true;
         case SAMPLE_SCREEN_PUSH:
@@ -661,7 +760,7 @@ template <const Spec& spec> struct Companion {
         const Page& pg = spec.pages[p.page];
         for (int k = 0; k < 3; ++k) {
             const Control* c = pg.rows ? &pg.row[p.row][k] : nullptr;
-            handles[k] = c && c->kind != Kind::None ? uint32_t(c->handle) : SAMPLE_SCREEN_NO_CONTROL;
+            handles[k] = c && turns(*c) ? uint32_t(c->handle) : SAMPLE_SCREEN_NO_CONTROL;
         }
     }
     static constexpr sample_companion_t table {SAMPLE_COMPANION_ABI, sizeof(sample_companion_t), create, destroy, draw, input, controls, nullptr};
@@ -671,10 +770,10 @@ template <const Spec& spec> struct Companion {
 inline void describe(const Spec& spec) {
     for (int i = 0; i < spec.page_count; ++i) {
         const Page& pg = spec.pages[i];
-        if (pg.side == Side::Dips) { for (int d = 0; d < 16; ++d) std::printf("%d\t%s\t%s\n", spec.dips[d].handle, pg.tab, spec.dips[d].legend); continue; }
+        if (pg.side == Side::Dips) { for (int d = 0; d < 16; ++d) if (spec.dips[d].handle >= 0) std::printf("%d\t%s\t%s\n", spec.dips[d].handle, pg.tab, spec.dips[d].legend); continue; }
         for (int r = 0; r < pg.rows; ++r)
             for (const Control& c : pg.row[r])
-                if (c.kind != Kind::None) {
+                if (turns(c)) {
                     std::printf("%d\t%s\t%s", c.handle, pg.tab, c.label);
                     if (c.kind == Kind::Choice) std::printf("\t%d", c.options[2] ? 3 : 2);
                     std::printf("\n");

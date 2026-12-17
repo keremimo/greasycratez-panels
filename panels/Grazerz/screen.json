@@ -1,0 +1,37 @@
+{
+  "name": "Grazerz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Grazerz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Grzr",
+    "name": "Grazerz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Volume"},
+    {"index": 1, "name": "Grab"},
+    {"index": 2, "name": "AGR", "steps": 1},
+    {"index": 3, "name": "Hold", "steps": 1},
+    {"index": 4, "name": "Mix"},
+    {"index": 5, "name": "XPD", "steps": 1},
+    {"index": 6, "name": "Pitch"},
+    {"index": 7, "name": "Size"},
+    {"index": 8, "name": "F/R", "steps": 1},
+    {"index": 9, "name": "Engage", "steps": 1},
+    {"index": 10, "name": "Expression"},
+    {"index": 11, "name": "Edge"},
+    {"index": 12, "name": "Width"},
+    {"index": 13, "name": "Sync", "steps": 1},
+    {"index": 14, "name": "Trails", "steps": 1},
+    {"index": 15, "name": "Bit Rot"},
+    {"index": 16, "name": "Crystal"},
+    {"index": 17, "name": "Scatter"},
+    {"index": 18, "name": "Loopback"},
+    {"index": 19, "name": "Sag"},
+    {"index": 20, "name": "Ghost"},
+    {"index": 21, "name": "Chew", "steps": 2},
+    {"index": 22, "name": "Bend", "steps": 1}
+  ]
+}

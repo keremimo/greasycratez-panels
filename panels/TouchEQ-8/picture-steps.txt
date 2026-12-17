@@ -1,0 +1,1 @@
+param:14:750 param:19:200 param:18:430 param:29:800 param:30:700 param:39:650 param:6:1000

@@ -1,0 +1,38 @@
+{
+  "name": "Hauntz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Hauntz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Hntz",
+    "name": "Hauntz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Volume"},
+    {"index": 1, "name": "Action"},
+    {"index": 2, "name": "Mix"},
+    {"index": 3, "name": "Feedback"},
+    {"index": 4, "name": "Poles"},
+    {"index": 5, "name": "Mode", "steps": 3},
+    {"index": 6, "name": "Xpd", "steps": 1},
+    {"index": 7, "name": "Pause", "steps": 1},
+    {"index": 8, "name": "Engage", "steps": 1},
+    {"index": 9, "name": "Shape"},
+    {"index": 10, "name": "Screech"},
+    {"index": 11, "name": "Attack"},
+    {"index": 12, "name": "Spread"},
+    {"index": 13, "name": "Expression"},
+    {"index": 14, "name": "Exp On", "steps": 1},
+    {"index": 15, "name": "Sync", "steps": 1},
+    {"index": 16, "name": "Drift"},
+    {"index": 17, "name": "Howl"},
+    {"index": 18, "name": "Slip"},
+    {"index": 19, "name": "Invert"},
+    {"index": 20, "name": "Ghost"},
+    {"index": 21, "name": "Crush"},
+    {"index": 22, "name": "Route", "steps": 2},
+    {"index": 23, "name": "Bend", "steps": 1}
+  ]
+}

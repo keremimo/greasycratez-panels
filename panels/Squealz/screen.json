@@ -1,0 +1,32 @@
+{
+  "name": "Squealz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Squealz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Sqlz",
+    "name": "Squealz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Vol"},
+    {"index": 1, "name": "Gate"},
+    {"index": 2, "name": "Comp"},
+    {"index": 3, "name": "Drive"},
+    {"index": 4, "name": "Stab"},
+    {"index": 5, "name": "On", "steps": 1},
+    {"index": 6, "name": "Input"},
+    {"index": 7, "name": "Subs", "steps": 8},
+    {"index": 8, "name": "Tone"},
+    {"index": 9, "name": "Mix"},
+    {"index": 10, "name": "Battery"},
+    {"index": 11, "name": "Hot Ge"},
+    {"index": 12, "name": "Big Cap"},
+    {"index": 13, "name": "X-Talk"},
+    {"index": 14, "name": "Finger"},
+    {"index": 15, "name": "Scratch"},
+    {"index": 16, "name": "Pair", "steps": 2},
+    {"index": 17, "name": "Bend", "steps": 1}
+  ]
+}

@@ -7,9 +7,11 @@
     panel.py check NAME PARAMS_TSV DESCRIBE_TSV  every parameter shown exactly once, choices with the right count
 
 PARAMS_TSV is tools/params.cpp's output, DESCRIBE_TSV tools/describe.cpp's. A parameter left off the panel on purpose is
-in panels/NAME/left-out.txt: "name: reason".
+in panels/NAME/left-out.txt: "name: reason"; the name may be a pattern ("Curve *").
+"from N: reason" leaves out every parameter from index N on: the panel's screen.json does not list them.
 """
 import json, sys
+from fnmatch import fnmatch
 from pathlib import Path
 
 mode, name, params_file = sys.argv[1:4]
@@ -17,19 +19,24 @@ root = Path(__file__).resolve().parent.parent
 params = [line.split('\t') for line in Path(params_file).read_text().splitlines()]
 plugin = json.loads((root / 'build/upstream' / name / 'plugin.json').read_text())
 
+left = root / 'panels' / name / 'left-out.txt'
+skipped = {l.split(':')[0].strip() for l in left.read_text().splitlines() if l.strip()} if left.exists() else set()
+for s in skipped:
+    if s.startswith('from '): params = params[:int(s[5:])]
+
 if mode == 'json':
     lines = []
     for i, (title, steps) in enumerate(params):
         entry = {'index': i, 'name': title}
         if int(steps): entry['steps'] = int(steps)
+        elif name == 'MoodRing': entry['steps'] = 127 # its knobs are 0 to 127, which its parameter list does not say
         lines.append('    ' + json.dumps(entry))
     head = {'name': f'{name} Panel', 'author': f'Kerem Kilic (Ellic Studio); {name} and its look by GreasyCratez',
             'version': sys.argv[4], 'sdk': 1, 'library': 'screen-aarch64.so',
             'plugin': {'vst2': plugin['uid'], 'name': plugin['name'], 'vendor': plugin['manufacturer']}}
     print(json.dumps(head, indent=2)[:-2] + ',\n  "params": [\n' + ',\n'.join(lines) + '\n  ]\n}')
 else:
-    left = root / 'panels' / name / 'left-out.txt'
-    skipped = {l.split(':')[0].strip() for l in left.read_text().splitlines() if l.strip()} if left.exists() else set()
+    skipped = {t for t, _ in params if any(fnmatch(t, s) for s in skipped)}
     places, bad = {}, []
     for line in Path(sys.argv[4]).read_text().splitlines():
         handle, page, label, *count = line.split('\t')

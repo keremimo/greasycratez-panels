@@ -1,0 +1,4 @@
+Ribbon*: not used by Murmur FX since 0.3.1, kept for old projects
+Pad Mode: not used by Murmur FX since 0.3.1, kept for old projects
+Bow Release: not used by Murmur FX since 0.3.1, kept for old projects
+Open List: opens a list on the effect's own screen

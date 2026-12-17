@@ -1,0 +1,42 @@
+{
+  "name": "Crushz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Crushz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Crsz",
+    "name": "Crushz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Tube"},
+    {"index": 2, "name": "Mech"},
+    {"index": 3, "name": "Dist On", "steps": 1},
+    {"index": 4, "name": "Cutoff"},
+    {"index": 5, "name": "Res"},
+    {"index": 6, "name": "Filter On", "steps": 1},
+    {"index": 7, "name": "Amount"},
+    {"index": 8, "name": "Phat", "steps": 1},
+    {"index": 9, "name": "Comp On", "steps": 1},
+    {"index": 10, "name": "Volume"},
+    {"index": 11, "name": "Mix"},
+    {"index": 12, "name": "Master On", "steps": 1},
+    {"index": 13, "name": "Input"},
+    {"index": 14, "name": "Low Keep"},
+    {"index": 15, "name": "Width"},
+    {"index": 16, "name": "Patch", "steps": 28},
+    {"index": 17, "name": "Patch Prev", "steps": 1},
+    {"index": 18, "name": "Patch Next", "steps": 1},
+    {"index": 19, "name": "Randomize", "steps": 1},
+    {"index": 20, "name": "Fold"},
+    {"index": 21, "name": "Sputter"},
+    {"index": 22, "name": "Squeal"},
+    {"index": 23, "name": "Rattle"},
+    {"index": 24, "name": "Gravel"},
+    {"index": 25, "name": "Hum"},
+    {"index": 26, "name": "Order", "steps": 2},
+    {"index": 27, "name": "Bend", "steps": 1}
+  ]
+}

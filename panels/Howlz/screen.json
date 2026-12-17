@@ -1,0 +1,40 @@
+{
+  "name": "Howlz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Howlz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Hwlz",
+    "name": "Howlz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Gain"},
+    {"index": 2, "name": "Onset"},
+    {"index": 3, "name": "Type", "steps": 6},
+    {"index": 4, "name": "Dry", "steps": 1},
+    {"index": 5, "name": "Momentary", "steps": 1},
+    {"index": 6, "name": "Engage", "steps": 1},
+    {"index": 7, "name": "Track", "steps": 2},
+    {"index": 8, "name": "Root", "steps": 11},
+    {"index": 9, "name": "Scale", "steps": 6},
+    {"index": 10, "name": "Octave", "steps": 5},
+    {"index": 11, "name": "Sync", "steps": 6},
+    {"index": 12, "name": "Hang"},
+    {"index": 13, "name": "Drive"},
+    {"index": 14, "name": "Tone"},
+    {"index": 15, "name": "Sway"},
+    {"index": 16, "name": "Width"},
+    {"index": 17, "name": "Sens"},
+    {"index": 18, "name": "Slip"},
+    {"index": 19, "name": "Leak"},
+    {"index": 20, "name": "Xtal"},
+    {"index": 21, "name": "Bit Rot"},
+    {"index": 22, "name": "Starve"},
+    {"index": 23, "name": "Finger"},
+    {"index": 24, "name": "Cone", "steps": 2},
+    {"index": 25, "name": "Bend", "steps": 1}
+  ]
+}

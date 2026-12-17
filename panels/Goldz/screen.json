@@ -1,0 +1,35 @@
+{
+  "name": "Goldz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Goldz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Gldz",
+    "name": "Goldz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Gain"},
+    {"index": 2, "name": "Treble"},
+    {"index": 3, "name": "Output"},
+    {"index": 4, "name": "Engage", "steps": 1},
+    {"index": 5, "name": "Blend"},
+    {"index": 6, "name": "Tone"},
+    {"index": 7, "name": "Clip", "steps": 2},
+    {"index": 8, "name": "Bass"},
+    {"index": 9, "name": "Voice", "steps": 1},
+    {"index": 10, "name": "Tight"},
+    {"index": 11, "name": "Mix"},
+    {"index": 12, "name": "Headroom", "steps": 1},
+    {"index": 13, "name": "Sag"},
+    {"index": 14, "name": "Fizz"},
+    {"index": 15, "name": "Rect"},
+    {"index": 16, "name": "Leak"},
+    {"index": 17, "name": "Mud"},
+    {"index": 18, "name": "Hiss"},
+    {"index": 19, "name": "Diode", "steps": 2},
+    {"index": 20, "name": "Bend", "steps": 1}
+  ]
+}

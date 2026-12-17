@@ -1,0 +1,43 @@
+{
+  "name": "DeadStarz Panel",
+  "author": "Kerem Kilic (Ellic Studio); DeadStarz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "DdSt",
+    "name": "Dead Starz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Volume"},
+    {"index": 1, "name": "Filter"},
+    {"index": 2, "name": "Pitch 1"},
+    {"index": 3, "name": "Pitch 2"},
+    {"index": 4, "name": "Crush"},
+    {"index": 5, "name": "Lag"},
+    {"index": 6, "name": "Multiply"},
+    {"index": 7, "name": "Decay"},
+    {"index": 8, "name": "Mix"},
+    {"index": 9, "name": "Spread"},
+    {"index": 10, "name": "On", "steps": 1},
+    {"index": 11, "name": "Aux", "steps": 1},
+    {"index": 12, "name": "Preset", "steps": 3},
+    {"index": 13, "name": "Aux Function", "steps": 2},
+    {"index": 14, "name": "Routing", "steps": 2},
+    {"index": 15, "name": "Trails", "steps": 1},
+    {"index": 16, "name": "Expression"},
+    {"index": 17, "name": "Exp Target", "steps": 7},
+    {"index": 18, "name": "Exp Toe"},
+    {"index": 19, "name": "MIDI Ch", "steps": 15},
+    {"index": 20, "name": "Save", "steps": 1},
+    {"index": 21, "name": "Wobble"},
+    {"index": 22, "name": "Dust"},
+    {"index": 23, "name": "Starve"},
+    {"index": 24, "name": "Leak"},
+    {"index": 25, "name": "Skip"},
+    {"index": 26, "name": "Hum"},
+    {"index": 27, "name": "RAM", "steps": 2},
+    {"index": 28, "name": "Bend", "steps": 1}
+  ]
+}

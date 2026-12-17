@@ -1,0 +1,40 @@
+{
+  "name": "OilSlickz Panel",
+  "author": "Kerem Kilic (Ellic Studio); OilSlickz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Olsk",
+    "name": "Colorful",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Pitch"},
+    {"index": 2, "name": "Primary"},
+    {"index": 3, "name": "Secondary"},
+    {"index": 4, "name": "Tone"},
+    {"index": 5, "name": "Tracking"},
+    {"index": 6, "name": "Magic"},
+    {"index": 7, "name": "Activate", "steps": 1},
+    {"index": 8, "name": "Magic On", "steps": 1},
+    {"index": 9, "name": "Exp Pedal"},
+    {"index": 10, "name": "Exp On", "steps": 1},
+    {"index": 11, "name": "Dry"},
+    {"index": 12, "name": "Mix"},
+    {"index": 13, "name": "Width"},
+    {"index": 14, "name": "Pitch Step", "steps": 1},
+    {"index": 15, "name": "Sec Voice", "steps": 2},
+    {"index": 16, "name": "Sync", "steps": 9},
+    {"index": 17, "name": "Glide"},
+    {"index": 18, "name": "Xtal"},
+    {"index": 19, "name": "Splice"},
+    {"index": 20, "name": "Address"},
+    {"index": 21, "name": "Runaway"},
+    {"index": 22, "name": "Drift"},
+    {"index": 23, "name": "Backwards"},
+    {"index": 24, "name": "Word", "steps": 2},
+    {"index": 25, "name": "Bend", "steps": 1}
+  ]
+}

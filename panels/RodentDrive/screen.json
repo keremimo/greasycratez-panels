@@ -1,0 +1,25 @@
+{
+  "name": "RodentDrive Panel",
+  "author": "Kerem Kilic (Ellic Studio); RodentDrive and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "GasR",
+    "name": "Rodent Drive",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Volume"},
+    {"index": 1, "name": "Distortion"},
+    {"index": 2, "name": "Filter"},
+    {"index": 3, "name": "Mix"},
+    {"index": 4, "name": "Clip", "steps": 3},
+    {"index": 5, "name": "Op-Amp", "steps": 2},
+    {"index": 6, "name": "Tight"},
+    {"index": 7, "name": "Sub Blend"},
+    {"index": 8, "name": "Gate"},
+    {"index": 9, "name": "Battery"},
+    {"index": 10, "name": "Stomp", "steps": 1}
+  ]
+}

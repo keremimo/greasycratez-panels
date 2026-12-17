@@ -1,0 +1,35 @@
+{
+  "name": "HiddenMessagez Panel",
+  "author": "Kerem Kilic (Ellic Studio); HiddenMessagez and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "HdMs",
+    "name": "Hidden Messagez",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Size"},
+    {"index": 2, "name": "Chaos"},
+    {"index": 3, "name": "Mix"},
+    {"index": 4, "name": "Feedback"},
+    {"index": 5, "name": "Tone"},
+    {"index": 6, "name": "Smear"},
+    {"index": 7, "name": "Reverse"},
+    {"index": 8, "name": "Jump", "steps": 12},
+    {"index": 9, "name": "Chaos Mode", "steps": 1},
+    {"index": 10, "name": "Sync", "steps": 1},
+    {"index": 11, "name": "Xtal"},
+    {"index": 12, "name": "Rot"},
+    {"index": 13, "name": "Addr XOR"},
+    {"index": 14, "name": "Stick"},
+    {"index": 15, "name": "Ghosts"},
+    {"index": 16, "name": "Howl"},
+    {"index": 17, "name": "RAM", "steps": 2},
+    {"index": 18, "name": "Bend", "steps": 1},
+    {"index": 19, "name": "Engage", "steps": 1},
+    {"index": 20, "name": "Patch", "steps": 2}
+  ]
+}

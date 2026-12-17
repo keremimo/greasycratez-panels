@@ -13,7 +13,8 @@ steps=
 if [ -f "panels/$p/picture-steps.txt" ]; then steps=$(cat "panels/$p/picture-steps.txt"); fi
 set -- $steps
 before=$#
-pages=$(grep -cE '^    \{"[^"]+", Side::' "panels/$p/panel.cpp")
+pages=$(grep -cE '^    \{"[^"]+", Side::' "panels/$p/panel.cpp" || true)
+[ "$pages" -gt 0 ] || pages=5 # MoodRing's, the one panel not on the kit
 plus=
 i=1
 while [ "$i" -lt "$pages" ]; do plus="$plus plus"; i=$((i + 1)); done

@@ -1,0 +1,37 @@
+{
+  "name": "Corruptz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Corruptz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Crpz",
+    "name": "Corruptz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Square"},
+    {"index": 2, "name": "Subharmonic"},
+    {"index": 3, "name": "Sub Program", "steps": 7},
+    {"index": 4, "name": "Sub Root", "steps": 1},
+    {"index": 5, "name": "Oscillator"},
+    {"index": 6, "name": "Mod Mode", "steps": 1},
+    {"index": 7, "name": "Rate"},
+    {"index": 8, "name": "Engage", "steps": 1},
+    {"index": 9, "name": "Osc Program", "steps": 7},
+    {"index": 10, "name": "Osc Root", "steps": 2},
+    {"index": 11, "name": "Mix"},
+    {"index": 12, "name": "Sensitivity"},
+    {"index": 13, "name": "Depth"},
+    {"index": 14, "name": "Tone"},
+    {"index": 15, "name": "Slip"},
+    {"index": 16, "name": "Jitter"},
+    {"index": 17, "name": "Leak"},
+    {"index": 18, "name": "XOR"},
+    {"index": 19, "name": "Starve"},
+    {"index": 20, "name": "Latch"},
+    {"index": 21, "name": "Counter", "steps": 2},
+    {"index": 22, "name": "Bend", "steps": 1}
+  ]
+}

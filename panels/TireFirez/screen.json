@@ -1,0 +1,32 @@
+{
+  "name": "TireFirez Panel",
+  "author": "Kerem Kilic (Ellic Studio); TireFirez and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "TrFr",
+    "name": "Tire Firez",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Shift", "steps": 36},
+    {"index": 2, "name": "Nightmare"},
+    {"index": 3, "name": "Smolder"},
+    {"index": 4, "name": "Stink"},
+    {"index": 5, "name": "Mix"},
+    {"index": 6, "name": "Tone"},
+    {"index": 7, "name": "Step"},
+    {"index": 8, "name": "Drift"},
+    {"index": 9, "name": "Rot"},
+    {"index": 10, "name": "Smoke"},
+    {"index": 11, "name": "Hell"},
+    {"index": 12, "name": "Melt"},
+    {"index": 13, "name": "Stick"},
+    {"index": 14, "name": "Rail", "steps": 2},
+    {"index": 15, "name": "Bend", "steps": 1},
+    {"index": 16, "name": "Engage", "steps": 1},
+    {"index": 17, "name": "Patch", "steps": 2}
+  ]
+}

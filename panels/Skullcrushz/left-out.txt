@@ -1,0 +1,2 @@
+Live Meter: moves the needle on the effect's own screen, which this panel does not have
+Meter: read only

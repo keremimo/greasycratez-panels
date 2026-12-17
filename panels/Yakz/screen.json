@@ -1,0 +1,34 @@
+{
+  "name": "Yakz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Yakz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Qckz",
+    "name": "Yakz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Mode", "steps": 3},
+    {"index": 2, "name": "Response", "steps": 1},
+    {"index": 3, "name": "Range", "steps": 1},
+    {"index": 4, "name": "Peak"},
+    {"index": 5, "name": "Gain"},
+    {"index": 6, "name": "Boost", "steps": 1},
+    {"index": 7, "name": "Sweep", "steps": 1},
+    {"index": 8, "name": "Engage", "steps": 1},
+    {"index": 9, "name": "Voice", "steps": 2},
+    {"index": 10, "name": "Trigger", "steps": 4},
+    {"index": 11, "name": "Mix"},
+    {"index": 12, "name": "Squeal"},
+    {"index": 13, "name": "Lamp Lag"},
+    {"index": 14, "name": "Wobble"},
+    {"index": 15, "name": "Gobble"},
+    {"index": 16, "name": "Sag"},
+    {"index": 17, "name": "Talkback"},
+    {"index": 18, "name": "Caps", "steps": 2},
+    {"index": 19, "name": "Bend", "steps": 1}
+  ]
+}

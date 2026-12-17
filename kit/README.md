@@ -16,11 +16,19 @@
 | `choice` | two or three words |
 | `list` | more positions: shows the effect's word for the one picked |
 | `toggle` | on / off |
-| `foot` | a footswitch, with a lamp or without |
+| `foot` | a footswitch, with a lamp or without. `foot_off`: its lamp is lit while the switch is off, for a bypass |
+| `wordmark_of` | the effect's name, in the font the Theme gives |
 
 A page is `Side::Face` (the pedal), `Dark`, `Board` (the bends) or `Dips` (sixteen switches from the Spec). It can have
 a `banner`, a picture above its rows, and a `backdrop` behind them. Draw only what the parameters say, with the effect's
-own formula. `programs` gives the wheel the effect's programs.
+own formula. `bars` and `bar_count` are a ready banner: consecutive parameters as bars, for steps. `programs` gives the
+wheel the effect's programs. The Theme's `art` draws a band, dome, lines, rings or frame behind the face's last row.
+
+A dip switch with the handle -1 is an empty place. A panel with many pages can give the Spec a `jump`: Shift + Minus /
+Plus then goes that many pages.
+
+A wordmark's font, size and letters are a line in `panels/wordmarks.txt`; `make fonts` draws it into
+`panels/<Effect>/wordmark.h`.
 
 A row of 54 pixels or more shows every knob's value; a lower one shows only the row in hand's.
 

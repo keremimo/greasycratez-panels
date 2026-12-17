@@ -1,0 +1,38 @@
+{
+  "name": "Growlz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Growlz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "GYv8",
+    "name": "Growlz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Blend"},
+    {"index": 2, "name": "Treble"},
+    {"index": 3, "name": "Presence"},
+    {"index": 4, "name": "Drive"},
+    {"index": 5, "name": "Mid"},
+    {"index": 6, "name": "Bass"},
+    {"index": 7, "name": "Mid Shift", "steps": 1},
+    {"index": 8, "name": "Bass Shift", "steps": 1},
+    {"index": 9, "name": "Boost", "steps": 1},
+    {"index": 10, "name": "Pad", "steps": 1},
+    {"index": 11, "name": "Engage", "steps": 1},
+    {"index": 12, "name": "Input"},
+    {"index": 13, "name": "Tight"},
+    {"index": 14, "name": "Air"},
+    {"index": 15, "name": "Width"},
+    {"index": 16, "name": "Bias"},
+    {"index": 17, "name": "Sag"},
+    {"index": 18, "name": "Bark"},
+    {"index": 19, "name": "Leak"},
+    {"index": 20, "name": "Wow"},
+    {"index": 21, "name": "Rasp"},
+    {"index": 22, "name": "Route", "steps": 2},
+    {"index": 23, "name": "Bend", "steps": 1}
+  ]
+}

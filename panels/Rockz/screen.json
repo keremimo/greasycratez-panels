@@ -1,0 +1,32 @@
+{
+  "name": "Rockz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Rockz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Rckz",
+    "name": "Rockz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Vol"},
+    {"index": 1, "name": "Boost"},
+    {"index": 2, "name": "Tone"},
+    {"index": 3, "name": "Drive"},
+    {"index": 4, "name": "Boost On", "steps": 1},
+    {"index": 5, "name": "Rock", "steps": 1},
+    {"index": 6, "name": "Input"},
+    {"index": 7, "name": "Tight"},
+    {"index": 8, "name": "Speaker", "steps": 2},
+    {"index": 9, "name": "Mix"},
+    {"index": 10, "name": "Sag"},
+    {"index": 11, "name": "Bias"},
+    {"index": 12, "name": "Bright"},
+    {"index": 13, "name": "Scoop"},
+    {"index": 14, "name": "Gate"},
+    {"index": 15, "name": "Nfb"},
+    {"index": 16, "name": "Voice", "steps": 2},
+    {"index": 17, "name": "Bend", "steps": 1}
+  ]
+}

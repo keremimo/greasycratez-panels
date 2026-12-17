@@ -1,0 +1,3 @@
+Loop State: read only: in the LOOP page's picture
+Layer View: read only: in the LOOP page's picture
+Loop Pos: read only: in the LOOP page's picture

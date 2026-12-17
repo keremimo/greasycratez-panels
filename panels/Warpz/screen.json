@@ -1,0 +1,43 @@
+{
+  "name": "Warpz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Warpz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Wrpz",
+    "name": "Warpz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Speed"},
+    {"index": 2, "name": "Time"},
+    {"index": 3, "name": "Pitch"},
+    {"index": 4, "name": "Blend"},
+    {"index": 5, "name": "Rand"},
+    {"index": 6, "name": "Hold Mode", "steps": 2},
+    {"index": 7, "name": "Direction", "steps": 2},
+    {"index": 8, "name": "Hold M/L", "steps": 1},
+    {"index": 9, "name": "On M/L", "steps": 1},
+    {"index": 10, "name": "Hold", "steps": 1},
+    {"index": 11, "name": "On", "steps": 1},
+    {"index": 12, "name": "Drift", "steps": 1},
+    {"index": 13, "name": "Loop Decay"},
+    {"index": 14, "name": "Semitone"},
+    {"index": 15, "name": "Glide"},
+    {"index": 16, "name": "Expression"},
+    {"index": 17, "name": "Splice"},
+    {"index": 18, "name": "Sync", "steps": 1},
+    {"index": 19, "name": "Hold Style", "steps": 1},
+    {"index": 20, "name": "Ramp"},
+    {"index": 21, "name": "Capstan"},
+    {"index": 22, "name": "Pinch"},
+    {"index": 23, "name": "Azimuth"},
+    {"index": 24, "name": "Bias"},
+    {"index": 25, "name": "Sand"},
+    {"index": 26, "name": "Leak"},
+    {"index": 27, "name": "Rails", "steps": 2},
+    {"index": 28, "name": "Bend", "steps": 1}
+  ]
+}

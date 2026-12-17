@@ -1,0 +1,33 @@
+{
+  "name": "Swayz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Swayz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "G4NC",
+    "name": "Swayz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Output"},
+    {"index": 1, "name": "Mode", "steps": 2},
+    {"index": 2, "name": "Rate L"},
+    {"index": 3, "name": "Depth L"},
+    {"index": 4, "name": "Rate R"},
+    {"index": 5, "name": "Depth R"},
+    {"index": 6, "name": "Link", "steps": 1},
+    {"index": 7, "name": "Feedback"},
+    {"index": 8, "name": "Mix"},
+    {"index": 9, "name": "Engage", "steps": 1},
+    {"index": 10, "name": "Starve"},
+    {"index": 11, "name": "Drunk"},
+    {"index": 12, "name": "Jet Lock"},
+    {"index": 13, "name": "Clk Bleed"},
+    {"index": 14, "name": "Neg FB"},
+    {"index": 15, "name": "Leak"},
+    {"index": 16, "name": "Stages", "steps": 2},
+    {"index": 17, "name": "Bend", "steps": 1},
+    {"index": 18, "name": "Shape", "steps": 2}
+  ]
+}

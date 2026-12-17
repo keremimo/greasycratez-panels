@@ -1,0 +1,32 @@
+{
+  "name": "Knockz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Knockz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Knkz",
+    "name": "Knockz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Output"},
+    {"index": 1, "name": "Attack"},
+    {"index": 2, "name": "Sustain"},
+    {"index": 3, "name": "On", "steps": 1},
+    {"index": 4, "name": "Link", "steps": 1},
+    {"index": 5, "name": "Power", "steps": 1},
+    {"index": 6, "name": "Mix"},
+    {"index": 7, "name": "Speed"},
+    {"index": 8, "name": "Focus"},
+    {"index": 9, "name": "Limit", "steps": 1},
+    {"index": 10, "name": "Stab"},
+    {"index": 11, "name": "Choke"},
+    {"index": 12, "name": "Flutter"},
+    {"index": 13, "name": "Ripple"},
+    {"index": 14, "name": "Thump"},
+    {"index": 15, "name": "Starve"},
+    {"index": 16, "name": "Rect", "steps": 2},
+    {"index": 17, "name": "Bend", "steps": 1}
+  ]
+}

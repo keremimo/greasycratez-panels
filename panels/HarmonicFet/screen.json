@@ -1,0 +1,41 @@
+{
+  "name": "HarmonicFet Panel",
+  "author": "Kerem Kilic (Ellic Studio); HarmonicFet and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Gf9X",
+    "name": "HarmonicFet",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Output"},
+    {"index": 1, "name": "Input"},
+    {"index": 2, "name": "Mix"},
+    {"index": 3, "name": "2nd Harmonic", "steps": 1},
+    {"index": 4, "name": "2nd Drive"},
+    {"index": 5, "name": "2nd Level"},
+    {"index": 6, "name": "2nd Shape"},
+    {"index": 7, "name": "2nd Focus", "steps": 3},
+    {"index": 8, "name": "2nd Works On", "steps": 2},
+    {"index": 9, "name": "3rd Harmonic", "steps": 1},
+    {"index": 10, "name": "3rd Drive"},
+    {"index": 11, "name": "3rd Level"},
+    {"index": 12, "name": "3rd Shape"},
+    {"index": 13, "name": "3rd Focus", "steps": 3},
+    {"index": 14, "name": "3rd Works On", "steps": 2},
+    {"index": 15, "name": "Signal Path", "steps": 1},
+    {"index": 16, "name": "Stereo Mode", "steps": 1},
+    {"index": 17, "name": "Listen To", "steps": 3},
+    {"index": 18, "name": "Quality", "steps": 1},
+    {"index": 19, "name": "Gate Bias"},
+    {"index": 20, "name": "Rectify"},
+    {"index": 21, "name": "Ring"},
+    {"index": 22, "name": "Regen"},
+    {"index": 23, "name": "Body"},
+    {"index": 24, "name": "Bloom"},
+    {"index": 25, "name": "Rail", "steps": 2},
+    {"index": 26, "name": "Bend", "steps": 1}
+  ]
+}

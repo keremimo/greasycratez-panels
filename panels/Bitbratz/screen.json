@@ -1,0 +1,42 @@
+{
+  "name": "Bitbratz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Bitbratz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Btbr",
+    "name": "Bitbratz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Sample Rate"},
+    {"index": 2, "name": "Stutter"},
+    {"index": 3, "name": "Tap", "steps": 1},
+    {"index": 4, "name": "Filter"},
+    {"index": 5, "name": "Sequencer"},
+    {"index": 6, "name": "Bits"},
+    {"index": 7, "name": "Seq Mult"},
+    {"index": 8, "name": "Seq Type", "steps": 2},
+    {"index": 9, "name": "Engage", "steps": 1},
+    {"index": 10, "name": "Step 1"},
+    {"index": 11, "name": "Step 2"},
+    {"index": 12, "name": "Step 3"},
+    {"index": 13, "name": "Step 4"},
+    {"index": 14, "name": "Step 5"},
+    {"index": 15, "name": "Step 6"},
+    {"index": 16, "name": "Hold", "steps": 1},
+    {"index": 17, "name": "Mix"},
+    {"index": 18, "name": "Tempo"},
+    {"index": 19, "name": "Sync", "steps": 1},
+    {"index": 20, "name": "Bit Flip"},
+    {"index": 21, "name": "Addr Skip"},
+    {"index": 22, "name": "Drift"},
+    {"index": 23, "name": "Starve"},
+    {"index": 24, "name": "Leak"},
+    {"index": 25, "name": "Hum"},
+    {"index": 26, "name": "RAM", "steps": 2},
+    {"index": 27, "name": "Bend", "steps": 1}
+  ]
+}

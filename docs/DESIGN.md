@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Design
 
-Approved by Kerem 2026-12-17.
+Approved by Kerem 2026-12-17. All 78 effects have a panel since 2026-12-17: 77 on the kit, and MoodRing's, written
+before it, moved in with its own code. Not yet tried on an MPC Sample.
 
 ## Goal
 

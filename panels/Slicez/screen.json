@@ -1,0 +1,36 @@
+{
+  "name": "Slicez Panel",
+  "author": "Kerem Kilic (Ellic Studio); Slicez and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Slcz",
+    "name": "Slicez",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Balance"},
+    {"index": 2, "name": "Tempo"},
+    {"index": 3, "name": "Attack"},
+    {"index": 4, "name": "Duty"},
+    {"index": 5, "name": "Variation", "steps": 10},
+    {"index": 6, "name": "Type", "steps": 7},
+    {"index": 7, "name": "Engage", "steps": 1},
+    {"index": 8, "name": "Sync", "steps": 1},
+    {"index": 9, "name": "Speed", "steps": 2},
+    {"index": 10, "name": "Swing"},
+    {"index": 11, "name": "Output", "steps": 6},
+    {"index": 12, "name": "Makeup", "steps": 1},
+    {"index": 13, "name": "Tap", "steps": 1},
+    {"index": 14, "name": "Skip"},
+    {"index": 15, "name": "Smear"},
+    {"index": 16, "name": "Stick"},
+    {"index": 17, "name": "Xtal"},
+    {"index": 18, "name": "Crush"},
+    {"index": 19, "name": "Bleed"},
+    {"index": 20, "name": "Chip", "steps": 2},
+    {"index": 21, "name": "Bend", "steps": 1}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Tapewormz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Tapewormz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "TpWm",
+    "name": "Tapewormz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Face", "steps": 5},
+    {"index": 2, "name": "Abuse"},
+    {"index": 3, "name": "Speed"},
+    {"index": 4, "name": "Age"},
+    {"index": 5, "name": "Saturate"},
+    {"index": 6, "name": "Collar"},
+    {"index": 7, "name": "Mix"},
+    {"index": 8, "name": "Slither"},
+    {"index": 9, "name": "Gnaw"},
+    {"index": 10, "name": "Spool"},
+    {"index": 11, "name": "Slime"},
+    {"index": 12, "name": "Burrow"},
+    {"index": 13, "name": "Hatch"},
+    {"index": 14, "name": "Diet", "steps": 2},
+    {"index": 15, "name": "Bend", "steps": 1},
+    {"index": 16, "name": "Engage", "steps": 1},
+    {"index": 17, "name": "Patch", "steps": 2}
+  ]
+}

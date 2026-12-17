@@ -1,0 +1,32 @@
+{
+  "name": "Junkz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Junkz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Jnkz",
+    "name": "Junkz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Vol"},
+    {"index": 1, "name": "Tone"},
+    {"index": 2, "name": "Comp"},
+    {"index": 3, "name": "Speed"},
+    {"index": 4, "name": "Depth"},
+    {"index": 5, "name": "Wave", "steps": 2},
+    {"index": 6, "name": "On", "steps": 1},
+    {"index": 7, "name": "Input"},
+    {"index": 8, "name": "Width"},
+    {"index": 9, "name": "Mix"},
+    {"index": 10, "name": "Clock"},
+    {"index": 11, "name": "Wow"},
+    {"index": 12, "name": "Hiss"},
+    {"index": 13, "name": "Sag"},
+    {"index": 14, "name": "Flutter"},
+    {"index": 15, "name": "Expand"},
+    {"index": 16, "name": "Filter"},
+    {"index": 17, "name": "Bend", "steps": 1}
+  ]
+}

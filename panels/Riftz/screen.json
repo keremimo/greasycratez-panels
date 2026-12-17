@@ -1,0 +1,36 @@
+{
+  "name": "Riftz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Riftz and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Rift",
+    "name": "Riftz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Size"},
+    {"index": 2, "name": "Halo"},
+    {"index": 3, "name": "Destroy"},
+    {"index": 4, "name": "Nutrients"},
+    {"index": 5, "name": "Tube X"},
+    {"index": 6, "name": "Tube Y"},
+    {"index": 7, "name": "Freeze", "steps": 1},
+    {"index": 8, "name": "Mix"},
+    {"index": 9, "name": "Spread"},
+    {"index": 10, "name": "Tone"},
+    {"index": 11, "name": "Tube", "steps": 1},
+    {"index": 12, "name": "Xtal"},
+    {"index": 13, "name": "Finger"},
+    {"index": 14, "name": "Wormhole"},
+    {"index": 15, "name": "Mirror"},
+    {"index": 16, "name": "Runaway"},
+    {"index": 17, "name": "Splice"},
+    {"index": 18, "name": "Rail", "steps": 2},
+    {"index": 19, "name": "Bend", "steps": 1},
+    {"index": 20, "name": "Engage", "steps": 1},
+    {"index": 21, "name": "Patch", "steps": 2}
+  ]
+}

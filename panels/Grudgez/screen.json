@@ -1,0 +1,37 @@
+{
+  "name": "Grudgez Panel",
+  "author": "Kerem Kilic (Ellic Studio); Grudgez and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Grdz",
+    "name": "Grudgez",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Freq"},
+    {"index": 2, "name": "LPF"},
+    {"index": 3, "name": "Mix"},
+    {"index": 4, "name": "Wave", "steps": 1},
+    {"index": 5, "name": "Range", "steps": 1},
+    {"index": 6, "name": "Engage", "steps": 1},
+    {"index": 7, "name": "Sync", "steps": 1},
+    {"index": 8, "name": "Width"},
+    {"index": 9, "name": "Bleed"},
+    {"index": 10, "name": "EXP"},
+    {"index": 11, "name": "EXP Target", "steps": 2},
+    {"index": 12, "name": "EXP Range"},
+    {"index": 13, "name": "Carrier", "steps": 1},
+    {"index": 14, "name": "Filter Only", "steps": 1},
+    {"index": 15, "name": "Drift"},
+    {"index": 16, "name": "Jab"},
+    {"index": 17, "name": "Overload"},
+    {"index": 18, "name": "Leak"},
+    {"index": 19, "name": "Stair"},
+    {"index": 20, "name": "Detune"},
+    {"index": 21, "name": "Gen", "steps": 2},
+    {"index": 22, "name": "Bend", "steps": 1}
+  ]
+}

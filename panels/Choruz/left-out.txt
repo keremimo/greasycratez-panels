@@ -1,0 +1,8 @@
+Live Screen: moves the bars on the effect's own screen, which this panel does not have
+Input Cal: written by SET INPUT, not set by hand
+Tone Cal: written by SET CENTER, not set by hand
+Dyn Input: read only
+Dyn CV: read only
+Pitch Cursor: read only
+Pitch CV: read only
+CV In *: read only

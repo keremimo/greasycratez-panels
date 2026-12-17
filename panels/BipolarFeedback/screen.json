@@ -1,0 +1,38 @@
+{
+  "name": "BipolarFeedback Panel",
+  "author": "Kerem Kilic (Ellic Studio); BipolarFeedback and its look by GreasyCratez",
+  "version": "0.1.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "BpFb",
+    "name": "Bipolar Feedback",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Feed"},
+    {"index": 2, "name": "Wet"},
+    {"index": 3, "name": "Dry"},
+    {"index": 4, "name": "Feed Pol", "steps": 1},
+    {"index": 5, "name": "Wet Pol", "steps": 1},
+    {"index": 6, "name": "Engage", "steps": 1},
+    {"index": 7, "name": "Slot 1", "steps": 9},
+    {"index": 8, "name": "Amount 1"},
+    {"index": 9, "name": "Slot 2", "steps": 9},
+    {"index": 10, "name": "Amount 2"},
+    {"index": 11, "name": "Slot 3", "steps": 9},
+    {"index": 12, "name": "Amount 3"},
+    {"index": 13, "name": "Loop Delay"},
+    {"index": 14, "name": "Loop Tone"},
+    {"index": 15, "name": "Noise", "steps": 1},
+    {"index": 16, "name": "Coil"},
+    {"index": 17, "name": "Gnaw"},
+    {"index": 18, "name": "Hiss"},
+    {"index": 19, "name": "Skin"},
+    {"index": 20, "name": "Shed"},
+    {"index": 21, "name": "Twist"},
+    {"index": 22, "name": "Route", "steps": 2},
+    {"index": 23, "name": "Bend", "steps": 1}
+  ]
+}
