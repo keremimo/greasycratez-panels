@@ -73,16 +73,16 @@ struct Canvas {
             }
     }
     void disc(float cx, float cy, float r, uint32_t c, float alpha = 1) {
-        for (int y = int(cy - r - 1); y <= int(cy + r + 1); ++y)
-            for (int x = int(cx - r - 1); x <= int(cx + r + 1); ++x) {
+        for (int y = std::max(0, int(cy - r - 1)); y <= std::min(h() - 1, int(cy + r + 1)); ++y)
+            for (int x = std::max(0, int(cx - r - 1)); x <= std::min(w() - 1, int(cx + r + 1)); ++x) {
                 const float dx = float(x) + 0.5f - cx, dy = float(y) + 0.5f - cy;
                 const float a = std::clamp(r + 0.5f - std::sqrt(dx * dx + dy * dy), 0.0f, 1.0f);
                 if (a > 0) dot(x, y, c, a * alpha);
             }
     }
     void ring(float cx, float cy, float r, float width, uint32_t c, float alpha = 1) {
-        for (int y = int(cy - r - 1); y <= int(cy + r + 1); ++y)
-            for (int x = int(cx - r - 1); x <= int(cx + r + 1); ++x) {
+        for (int y = std::max(0, int(cy - r - 1)); y <= std::min(h() - 1, int(cy + r + 1)); ++y)
+            for (int x = std::max(0, int(cx - r - 1)); x <= std::min(w() - 1, int(cx + r + 1)); ++x) {
                 const float dx = float(x) + 0.5f - cx, dy = float(y) + 0.5f - cy;
                 const float a = std::clamp(width / 2 + 0.5f - std::fabs(std::sqrt(dx * dx + dy * dy) - (r - width / 2)), 0.0f, 1.0f);
                 if (a > 0) dot(x, y, c, a * alpha);
@@ -241,7 +241,7 @@ struct Spec {
     Status status[2];
     const Dip* dips = nullptr; // sixteen, two banks of eight; a second bank with no switch is not drawn
     const char* banks[2] {"", ""};
-    int jump = 1;              // pages Shift + Minus / Plus turns
+    int jump = 1;              // pages one click of Shift + wheel turns, when more than 1
 };
 // The next switch there is from `at`, `by` switches on.
 inline int step_dip(const Dip* dips, int at, int by) {
@@ -730,16 +730,18 @@ template <const Spec& spec> struct Companion {
         sample_companion_param_t v {};
         if (handle >= 0 && p.host->param(p.host->host, uint32_t(handle), &v)) p.host->set(p.host->host, uint32_t(handle), v.value >= 0.5f ? 0.0f : 1.0f);
     }
+    static void turn_page(Panel& p, int by) {
+        p.page = std::clamp(p.page + by, 0, spec.page_count - 1);
+        if (spec.pages[p.page].rows) p.row = std::min(p.row, spec.pages[p.page].rows - 1); // DIPS keeps the row
+    }
     static bool input(void* me, const sample_screen_input_t* in) {
         auto& p = self(me);
         const Page& pg = spec.pages[p.page];
         switch (in->kind) {
-        case SAMPLE_SCREEN_STEP:
-            p.page = std::clamp(p.page + (in->value > 0 ? 1 : -1) * (in->shift ? spec.jump : 1), 0, spec.page_count - 1);
-            if (spec.pages[p.page].rows) p.row = std::min(p.row, spec.pages[p.page].rows - 1); // DIPS keeps the row
-            return true;
-        case SAMPLE_SCREEN_WHEEL:
-            if (pg.programs) {
+        case SAMPLE_SCREEN_STEP: turn_page(p, in->value > 0 ? 1 : -1); return true;
+        case SAMPLE_SCREEN_WHEEL: // Shift + Minus / Plus never comes: the host's undo and redo (Melodee)
+            if (in->shift && spec.jump > 1) turn_page(p, in->value * spec.jump);
+            else if (pg.programs) {
                 sample_companion_program_t now;
                 const int at = program(p, now), next = std::clamp(at + in->value * (in->shift ? 10 : 1), 0, std::max(0, int(now.count) - 1));
                 if (p.host->select_program && next != at) {

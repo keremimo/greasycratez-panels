@@ -2,7 +2,9 @@
 # Design
 
 Approved by Kerem 2026-12-17. All 78 effects have a panel since 2026-12-17: 77 on the kit, and MoodRing's, written
-before it, moved in with its own code. Not yet tried on an MPC Sample.
+before it, moved in with its own code. Every panel was run on an MPC
+Sample (Melodee, firmware 1.3) the same day: fits its effect, every page, every row turned; a draw takes 3 to 6 ms
+there on average. QuadBank, Loopsy and TouchEQ-8 were also used live on a track's effect chain.
 
 ## Goal
 

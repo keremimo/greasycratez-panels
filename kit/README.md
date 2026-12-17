@@ -24,8 +24,8 @@ a `banner`, a picture above its rows, and a `backdrop` behind them. Draw only wh
 own formula. `bars` and `bar_count` are a ready banner: consecutive parameters as bars, for steps. `programs` gives the
 wheel the effect's programs. The Theme's `art` draws a band, dome, lines, rings or frame behind the face's last row.
 
-A dip switch with the handle -1 is an empty place. A panel with many pages can give the Spec a `jump`: Shift + Minus /
-Plus then goes that many pages.
+A dip switch with the handle -1 is an empty place. A panel with many pages can give the Spec a `jump`: Shift + wheel
+then goes that many pages a click.
 
 A wordmark's font, size and letters are a line in `panels/wordmarks.txt`; `make fonts` draws it into
 `panels/<Effect>/wordmark.h`.

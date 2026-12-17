@@ -101,7 +101,7 @@ Not covered: GreasyCratez's instruments, and DualBank SC Send, the helper plug-i
 
 | On the full page | |
 |---|---|
-| Minus / Plus | page. On Hybridz, QuadBank and QuadDreamz Shift + Minus / Plus goes four pages |
+| Minus / Plus | page. On Hybridz, QuadBank and QuadDreamz Shift + wheel goes four pages a click |
 | Wheel | row. On DIPS the switch, on PATCH the patch |
 | K1 K2 K3 | the row's left, centre and right control |
 | Push | the switch in the table above. On DIPS, flips the switch in hand |
