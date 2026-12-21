@@ -6,7 +6,7 @@
 2. Make `panels/<Effect>/panel.cpp`. `panels/Wubz/panel.cpp` is a short one to start from.
    - An enum of the parameters in the effect's own order (`src/*_params.h`), `Params` last. A handle is the index.
    - A `Theme`: the colours and knob from the effect's `tools/make_skin.py`, the board's from `tools/bent_spec.py`.
-   - The pages: up to four rows of three controls, with each row's share of the height.
+   - The pages: up to four rows of three controls, with each row's share of the height (220 at most, the banner included).
    - A `Spec`, and `KIT_PANEL(spec)`.
 3. `make json`, then `make test PANELS=<Effect>` and `make pictures PANELS=<Effect>`. Look at every picture.
 

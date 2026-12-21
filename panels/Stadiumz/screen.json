@@ -1,0 +1,38 @@
+{
+  "name": "Stadiumz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Stadiumz and its look by GreasyCratez",
+  "version": "0.2.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Stdz",
+    "name": "Stadiumz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Effects", "steps": 3},
+    {"index": 2, "name": "Mode", "steps": 3},
+    {"index": 3, "name": "Input"},
+    {"index": 4, "name": "Sustain"},
+    {"index": 5, "name": "Treble"},
+    {"index": 6, "name": "Cab"},
+    {"index": 7, "name": "Gate"},
+    {"index": 8, "name": "Rate"},
+    {"index": 9, "name": "Depth"},
+    {"index": 10, "name": "Delay"},
+    {"index": 11, "name": "Width"},
+    {"index": 12, "name": "Echo"},
+    {"index": 13, "name": "Time"},
+    {"index": 14, "name": "Regen"},
+    {"index": 15, "name": "Mix"},
+    {"index": 16, "name": "Clock"},
+    {"index": 17, "name": "Starve"},
+    {"index": 18, "name": "Pump"},
+    {"index": 19, "name": "Howl"},
+    {"index": 20, "name": "Fold"},
+    {"index": 21, "name": "Warble"},
+    {"index": 22, "name": "Voice", "steps": 2},
+    {"index": 23, "name": "Bend", "steps": 1}
+  ]
+}

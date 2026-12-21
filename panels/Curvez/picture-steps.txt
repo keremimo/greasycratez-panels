@@ -1,0 +1,1 @@
+param:9:1000 param:26:400 param:60:700 param:128:400 param:152:1000

@@ -1,0 +1,3 @@
+Step Lamp: read only, which step plays
+Clip Lamp: read only, the bypass lamp's colour
+Beat Lamp: read only, blinks with the tempo

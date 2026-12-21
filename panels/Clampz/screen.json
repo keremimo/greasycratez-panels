@@ -1,0 +1,30 @@
+{
+  "name": "Clampz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Clampz and its look by GreasyCratez",
+  "version": "0.2.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Clmz",
+    "name": "Clampz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Output"},
+    {"index": 1, "name": "Input"},
+    {"index": 2, "name": "Squeeze"},
+    {"index": 3, "name": "Style", "steps": 5},
+    {"index": 4, "name": "Attack"},
+    {"index": 5, "name": "Release"},
+    {"index": 6, "name": "Ratio"},
+    {"index": 7, "name": "Bass Safe"},
+    {"index": 8, "name": "Low"},
+    {"index": 9, "name": "Mid"},
+    {"index": 10, "name": "High"},
+    {"index": 11, "name": "Mix"},
+    {"index": 12, "name": "Auto Gain", "steps": 1},
+    {"index": 13, "name": "Lookahead", "steps": 1},
+    {"index": 14, "name": "Limit", "steps": 1},
+    {"index": 15, "name": "Hear Cut", "steps": 1}
+  ]
+}

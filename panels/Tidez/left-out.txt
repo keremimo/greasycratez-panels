@@ -1,0 +1,2 @@
+* Lamps: read only, lights on the effect's own screen
+Beat Lamp: read only, blinks with the tempo

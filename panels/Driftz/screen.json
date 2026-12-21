@@ -1,0 +1,30 @@
+{
+  "name": "Driftz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Driftz and its look by GreasyCratez",
+  "version": "0.2.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "GFeM",
+    "name": "Driftz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Output"},
+    {"index": 1, "name": "Input"},
+    {"index": 2, "name": "Mix"},
+    {"index": 3, "name": "Feedback"},
+    {"index": 4, "name": "Engine", "steps": 11},
+    {"index": 5, "name": "Time"},
+    {"index": 6, "name": "Blur"},
+    {"index": 7, "name": "Drift"},
+    {"index": 8, "name": "Drive"},
+    {"index": 9, "name": "Sup Comp"},
+    {"index": 10, "name": "HPF", "steps": 3},
+    {"index": 11, "name": "LPF", "steps": 3},
+    {"index": 12, "name": "Width"},
+    {"index": 13, "name": "Reverse", "steps": 1},
+    {"index": 14, "name": "Record", "steps": 1},
+    {"index": 15, "name": "Erase", "steps": 1}
+  ]
+}

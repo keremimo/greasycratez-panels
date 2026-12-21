@@ -7,7 +7,7 @@
 #   make pictures   every page of every panel, run against the real effect on this computer: pictures/
 #   make package    dist/<Effect> Panel/, the folders for the MPC Sample (Melodee: Melodee/Plugin Screens/ on the card)
 #   make zip        dist/GreasyCratez-Panels-<version>.zip
-VERSION := 0.1.0
+VERSION := 0.2.0
 PANELS := $(patsubst panels/%/panel.cpp,%,$(wildcard panels/*/panel.cpp))
 OWN := MoodRing
 # on the kit: all but the ones with code of their own

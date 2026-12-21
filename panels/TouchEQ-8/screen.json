@@ -1,7 +1,7 @@
 {
   "name": "TouchEQ-8 Panel",
   "author": "Kerem Kilic (Ellic Studio); TouchEQ-8 and its look by GreasyCratez",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "sdk": 1,
   "library": "screen-aarch64.so",
   "plugin": {

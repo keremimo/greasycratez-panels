@@ -41,6 +41,7 @@ else:
     for line in Path(sys.argv[4]).read_text().splitlines():
         handle, page, label, *count = line.split('\t')
         handle = int(handle)
+        if handle < 0: bad.append(f'{page}: {count[0]} px high, 220 at most'); continue
         if handle >= len(params): bad.append(f'{page} {label}: no parameter {handle}'); continue
         if label != 'Push': places.setdefault(handle, []).append(f'{page} {label}')
         if count and int(params[handle][1]) != int(count[0]) - 1: bad.append(f'{page} {label}: {count[0]} words, the plug-in has {int(params[handle][1]) + 1}')

@@ -5,10 +5,15 @@ Bitbratz:Silkscreen-Bold.ttf:25:0:ABIRTZ
 Bugz:ArchivoBlack-Regular.ttf:30:0:BGUZ
 Chirpz:ArchivoBlack-Regular.ttf:30:0:CHIPRZ
 Choruz:Jura-VF.ttf@700:30:0:CHORUZ
+Clampz:ArchivoBlack-Regular.ttf:22:0:ACLMPZ
 Corruptz:Jura-VF.ttf@700:29:0:COPRTUZ
+Crumbz:ArchivoBlack-Regular.ttf:25:0:BCMRUZ
 Crushz:ArchivoBlack-Regular.ttf:30:0:CHRSUZ
+Curvez:ArchivoBlack-Regular.ttf:25:0:CERUVZ
 DeadStarz:Rye-Regular.ttf:23:0: ADERSTZ
 DownBad:Montserrat-VF.ttf@800:26:0:ABDNOW
+Driftz:ArchivoBlack-Regular.ttf:28:0:DFIRTZ
+Echoz:Jura-VF.ttf@700:30:0:CEHOZ
 FoundAndLost:ArchivoBlack-Regular.ttf:18:0: &DFLNOSTU
 Foxhole:Jura-VF.ttf@700:30:0:EFHLOX
 Gatez:Jura-VF.ttf@700:30:0:AEGTZ
@@ -20,6 +25,7 @@ Grudgez:Montserrat-VF.ttf@800:30:0:DEGRUZ
 Hauntz:Rye-Regular.ttf:30:0:AHNTUZ
 HiddenMessagez:Barlow-BlackItalic.ttf:19:0: ADEGHIMNSZ
 Howlz:ArchivoBlack-Regular.ttf:30:0:HLOWZ
+Isotopez:Silkscreen-Bold.ttf:24:0:EIOPSTZ
 Junkz:Bangers-Regular.ttf:30:0:JKNUZ
 Knockz:Jura-VF.ttf@700:30:0:CKNOZ
 Loopsy:Montserrat-VF.ttf@800:28:0:LOPSY
@@ -28,24 +34,30 @@ Minicosm:Montserrat-VF.ttf@800:28:0:CIMNOS
 Moonwalkz:Montserrat-VF.ttf@800:21:0:AKLMNOWZ
 Netherworld:Jura-VF.ttf@700:21:0:DEHLNORTW
 NightTerrorz:Barlow-BlackItalic.ttf:22:0: EGHINORTZ
+NineLivez:Montserrat-VF.ttf@800:21:0: EILNVZ
 Numbat:ArchivoBlack-Regular.ttf:30:0:ABMNTU
 OilSlickz:Montserrat-VF.ttf@800:27:0: CIKLOSZ
 OldHabits:Montserrat-VF.ttf@800:24:0: ABDHILOST
 Overtimez:Jura-VF.ttf@700:28:0:EIMORTVZ
+Prismz:Montserrat-VF.ttf@800:28:0:IMPRSZ
 Puddlez:Montserrat-VF.ttf@800:30:0:DELPUZ
 RainDropletz:ArchivoBlack-Regular.ttf:18:0:ADEILNOPRTZ
 Relapse:Jura-VF.ttf@700:30:0:AELPRS
+Rexz:Rye-Regular.ttf:32:0:ERXZ
 Riftz:ArchivoBlack-Regular.ttf:30:0:FIRTZ
 Rockz:Bangers-Regular.ttf:30:0:CKORZ
 RodentDrive:ArchivoBlack-Regular.ttf:30:0:DENORT
 Scrubz:ArchivoBlack-Regular.ttf:30:0:BCRSUZ
 Shadowz:ArchivoBlack-Regular.ttf:22:0:ADHOSWZ
 Sinewz:ArchivoBlack-Regular.ttf:30:0:EINSWZ
+Sitarz:Rye-Regular.ttf:26:0:AIRSTZ
 Skullcrushz:Barlow-BlackItalic.ttf:24:0:CHKLRSUZ
 Slicez:Jura-VF.ttf@700:30:0:CEILSZ
+Spacez:Jura-VF.ttf@700:28:0:ACEPSZ
 Springz:Montserrat-VF.ttf@800:30:0:GINPRSZ
 Squashz:Jura-VF.ttf:24:1:squashz
 Squealz:Bangers-Regular.ttf:30:0:AELQSUZ
+Stadiumz:Barlow-BlackItalic.ttf:22:0:ADIMSTUZ
 Stutterz:Barlow-BlackItalic.ttf:30:0:ERSTUZ
 Swayz:Bangers-Regular.ttf:30:0:ASWYZ
 Swellz:Montserrat-VF.ttf@800:30:0:ELSWZ
@@ -53,6 +65,7 @@ Swoopz:ArchivoBlack-Regular.ttf:30:0:OPSWZ
 Tallyz:Montserrat-VF.ttf@800:30:0:ALTYZ
 Tapewormz:Barlow-BlackItalic.ttf:28:0:AEMOPRTWZ
 TheLostHertz:Silkscreen-Bold.ttf:15:0: EHLORSTZ
+Tidez:ArchivoBlack-Regular.ttf:28:0:DEITZ
 TireFirez:Barlow-BlackItalic.ttf:30:0: EFIRTZ
 Tralalaz:Silkscreen-Bold.ttf:24:0:ALRTZ
 Triadz:Montserrat-VF.ttf@800:30:0:ADIRTZ

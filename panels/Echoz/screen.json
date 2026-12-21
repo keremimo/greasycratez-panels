@@ -1,0 +1,35 @@
+{
+  "name": "Echoz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Echoz and its look by GreasyCratez",
+  "version": "0.2.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Echz",
+    "name": "Echoz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "E.Level"},
+    {"index": 2, "name": "Tone"},
+    {"index": 3, "name": "Feedback"},
+    {"index": 4, "name": "S-Time"},
+    {"index": 5, "name": "Effect", "steps": 1},
+    {"index": 6, "name": "Hold", "steps": 1},
+    {"index": 7, "name": "Voice", "steps": 2},
+    {"index": 8, "name": "Sense"},
+    {"index": 9, "name": "Motion"},
+    {"index": 10, "name": "Width"},
+    {"index": 11, "name": "Direct"},
+    {"index": 12, "name": "Lo Cut"},
+    {"index": 13, "name": "Clock"},
+    {"index": 14, "name": "Skip"},
+    {"index": 15, "name": "Drip"},
+    {"index": 16, "name": "Rust"},
+    {"index": 17, "name": "Feed"},
+    {"index": 18, "name": "Leak"},
+    {"index": 19, "name": "Chip", "steps": 2},
+    {"index": 20, "name": "Bend", "steps": 1}
+  ]
+}

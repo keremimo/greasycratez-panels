@@ -1,0 +1,2 @@
+Beat Lamp: read only, blinks with the tempo
+LFO Lamps: read only, blink with the four modulators

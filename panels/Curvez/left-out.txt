@@ -1,0 +1,5 @@
+from 184: the moving playheads and the curves' columns on the effect's own screen; they go past the 512 parameters a panel can have
+Place *: the order, drawn on RACK and ORDER; the swap keys change it
+Pen: drawing with a finger on the effect's own screen
+* Pen X: drawing with a finger on the effect's own screen
+* Pen Y: drawing with a finger on the effect's own screen

@@ -773,6 +773,9 @@ inline void describe(const Spec& spec) {
     for (int i = 0; i < spec.page_count; ++i) {
         const Page& pg = spec.pages[i];
         if (pg.side == Side::Dips) { for (int d = 0; d < 16; ++d) if (spec.dips[d].handle >= 0) std::printf("%d\t%s\t%s\n", spec.dips[d].handle, pg.tab, spec.dips[d].legend); continue; }
+        int total = pg.banner_height;
+        for (int r = 0; r < pg.rows; ++r) total += pg.height[r];
+        if (total > 220) std::printf("-1\t%s\tHeight\t%d\n", pg.tab, total); // draw_page() would show it as the strip on the MPC
         for (int r = 0; r < pg.rows; ++r)
             for (const Control& c : pg.row[r])
                 if (turns(c)) {
