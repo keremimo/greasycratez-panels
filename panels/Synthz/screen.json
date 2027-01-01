@@ -1,0 +1,36 @@
+{
+  "name": "Synthz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Synthz and its look by GreasyCratez",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Synz",
+    "name": "Synthz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Dry"},
+    {"index": 2, "name": "Synth"},
+    {"index": 3, "name": "Ctrl 1"},
+    {"index": 4, "name": "Ctrl 2"},
+    {"index": 5, "name": "Voice", "steps": 8},
+    {"index": 6, "name": "Engage", "steps": 1},
+    {"index": 7, "name": "Tone"},
+    {"index": 8, "name": "Reso"},
+    {"index": 9, "name": "Drive"},
+    {"index": 10, "name": "Attack"},
+    {"index": 11, "name": "Chorus"},
+    {"index": 12, "name": "Space"},
+    {"index": 13, "name": "Spread"},
+    {"index": 14, "name": "Slip"},
+    {"index": 15, "name": "Bleed"},
+    {"index": 16, "name": "Drift"},
+    {"index": 17, "name": "Clock"},
+    {"index": 18, "name": "Hum"},
+    {"index": 19, "name": "Cross"},
+    {"index": 20, "name": "Rails", "steps": 2},
+    {"index": 21, "name": "Bend", "steps": 1}
+  ]
+}

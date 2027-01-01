@@ -1,0 +1,39 @@
+{
+  "name": "Octavez Panel",
+  "author": "GreasyCratez; panel kit by Kerem Kilic (Ellic Studio)",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Pipz",
+    "name": "Octavez",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Dry Output"},
+    {"index": 2, "name": "-2 Oct"},
+    {"index": 3, "name": "-1 Oct"},
+    {"index": 4, "name": "+1 Oct"},
+    {"index": 5, "name": "+2 Oct"},
+    {"index": 6, "name": "Dry FX", "steps": 3},
+    {"index": 7, "name": "Q", "steps": 3},
+    {"index": 8, "name": "Attack"},
+    {"index": 9, "name": "LP Filter"},
+    {"index": 10, "name": "Detune"},
+    {"index": 11, "name": "Engage", "steps": 1},
+    {"index": 12, "name": "Width"},
+    {"index": 13, "name": "Tight"},
+    {"index": 14, "name": "Tilt"},
+    {"index": 15, "name": "Drive"},
+    {"index": 16, "name": "Stereo", "steps": 1},
+    {"index": 17, "name": "Slip"},
+    {"index": 18, "name": "Cross"},
+    {"index": 19, "name": "Bit Rot"},
+    {"index": 20, "name": "Regen"},
+    {"index": 21, "name": "Bag"},
+    {"index": 22, "name": "Xtal"},
+    {"index": 23, "name": "Stops", "steps": 2},
+    {"index": 24, "name": "Bend", "steps": 1}
+  ]
+}

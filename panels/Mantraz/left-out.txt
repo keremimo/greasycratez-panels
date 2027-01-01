@@ -1,0 +1,5 @@
+Beat: a lamp or a meter on the plug-in's own screen
+Clip: a lamp or a meter on the plug-in's own screen
+Echo Time: a line of text on the plug-in's own screen
+Sound: a lamp or a meter on the plug-in's own screen
+Valve: a lamp or a meter on the plug-in's own screen

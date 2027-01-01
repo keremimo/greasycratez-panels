@@ -1,0 +1,41 @@
+{
+  "name": "Microz Panel",
+  "author": "GreasyCratez; panel kit by Kerem Kilic (Ellic Studio)",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Mcrz",
+    "name": "Microz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Trigger"},
+    {"index": 2, "name": "Sub Octave"},
+    {"index": 3, "name": "Guitar"},
+    {"index": 4, "name": "Octave"},
+    {"index": 5, "name": "Square Wave"},
+    {"index": 6, "name": "Attack Delay"},
+    {"index": 7, "name": "Resonance"},
+    {"index": 8, "name": "Start Freq"},
+    {"index": 9, "name": "Stop Freq"},
+    {"index": 10, "name": "Rate"},
+    {"index": 11, "name": "Engage", "steps": 1},
+    {"index": 12, "name": "Voicing", "steps": 1},
+    {"index": 13, "name": "Gain"},
+    {"index": 14, "name": "Tracking", "steps": 1},
+    {"index": 15, "name": "Retrig", "steps": 4},
+    {"index": 16, "name": "Dry"},
+    {"index": 17, "name": "Width"},
+    {"index": 18, "name": "Curve", "steps": 1},
+    {"index": 19, "name": "Starve"},
+    {"index": 20, "name": "Divide"},
+    {"index": 21, "name": "Leak"},
+    {"index": 22, "name": "Finger"},
+    {"index": 23, "name": "Bleed"},
+    {"index": 24, "name": "Cold"},
+    {"index": 25, "name": "Diodes", "steps": 2},
+    {"index": 26, "name": "Bend", "steps": 1}
+  ]
+}

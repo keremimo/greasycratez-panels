@@ -1,0 +1,9 @@
+#54-69 St1 Amp 1 .. St1 Amp 16: only shown on its own screen: a light, a meter or a line of text
+#70-85 St1 Slope 1 .. St1 Slope 16: one step of many: the panel sets the one picked, as the plug-in's own screen does
+#87-102 St2 Amp 1 .. St2 Amp 16: only shown on its own screen: a light, a meter or a line of text
+#103-118 St2 Slope 1 .. St2 Slope 16: one step of many: the panel sets the one picked, as the plug-in's own screen does
+#155-254 Slot 1 To .. Key>S9: only shown on its own screen: a light, a meter or a line of text
+#314-315 Pen X .. Pen Y: one step of many: the panel sets the one picked, as the plug-in's own screen does
+#321 Level: only shown on its own screen: a light, a meter or a line of text
+#322-370 Dot .. Pic B24: one step of many: the panel sets the one picked, as the plug-in's own screen does
+#371-394 Pic M1 .. Pic M24: only shown on its own screen: a light, a meter or a line of text

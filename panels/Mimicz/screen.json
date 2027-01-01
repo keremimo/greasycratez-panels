@@ -1,0 +1,43 @@
+{
+  "name": "Mimicz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Mimicz and its look by GreasyCratez",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Mimc",
+    "name": "Mimicz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Amount", "steps": 198},
+    {"index": 2, "name": "Timbre", "steps": 198},
+    {"index": 3, "name": "Attack", "steps": 198},
+    {"index": 4, "name": "Sense", "steps": 198},
+    {"index": 5, "name": "Slices", "steps": 198},
+    {"index": 6, "name": "Resonance", "steps": 198},
+    {"index": 7, "name": "Repeats", "steps": 198},
+    {"index": 8, "name": "Distance", "steps": 198},
+    {"index": 9, "name": "Tone", "steps": 198},
+    {"index": 10, "name": "Damage", "steps": 198},
+    {"index": 11, "name": "Pitch", "steps": 96},
+    {"index": 12, "name": "Stretch", "steps": 198},
+    {"index": 13, "name": "Mode", "steps": 2},
+    {"index": 14, "name": "Resolution", "steps": 2},
+    {"index": 15, "name": "Mix", "steps": 100},
+    {"index": 16, "name": "Engage", "steps": 1},
+    {"index": 17, "name": "Phrase", "steps": 6},
+    {"index": 18, "name": "Record", "steps": 1},
+    {"index": 19, "name": "Audition", "steps": 1},
+    {"index": 20, "name": "Clear Take", "steps": 1},
+    {"index": 21, "name": "Shuffle", "steps": 100},
+    {"index": 22, "name": "Torn", "steps": 100},
+    {"index": 23, "name": "Swap", "steps": 100},
+    {"index": 24, "name": "Stuck", "steps": 100},
+    {"index": 25, "name": "Drag", "steps": 100},
+    {"index": 26, "name": "Freeze", "steps": 100},
+    {"index": 27, "name": "Grit", "steps": 100},
+    {"index": 28, "name": "Bend", "steps": 1}
+  ]
+}

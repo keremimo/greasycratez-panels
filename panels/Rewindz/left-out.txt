@@ -1,0 +1,5 @@
+Counter: a piece of the picture on the plug-in's own screen
+Meter *: a lamp or a meter on the plug-in's own screen
+* Lamp: a lamp or a meter on the plug-in's own screen
+Reels: a piece of the picture on the plug-in's own screen
+State: a line of text on the plug-in's own screen

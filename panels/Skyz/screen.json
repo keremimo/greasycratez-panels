@@ -1,0 +1,42 @@
+{
+  "name": "Skyz Panel",
+  "author": "GreasyCratez; panel kit by Kerem Kilic (Ellic Studio)",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Skyz",
+    "name": "Skyz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Decay"},
+    {"index": 2, "name": "Pre-Delay"},
+    {"index": 3, "name": "Low"},
+    {"index": 4, "name": "High"},
+    {"index": 5, "name": "Shimmer"},
+    {"index": 6, "name": "Mix"},
+    {"index": 7, "name": "Verb", "steps": 2},
+    {"index": 8, "name": "Mod", "steps": 2},
+    {"index": 9, "name": "Fav", "steps": 1},
+    {"index": 10, "name": "Engage", "steps": 1},
+    {"index": 11, "name": "Voice", "steps": 4},
+    {"index": 12, "name": "Hold", "steps": 1},
+    {"index": 13, "name": "Swell"},
+    {"index": 14, "name": "Duck"},
+    {"index": 15, "name": "Sync", "steps": 12},
+    {"index": 16, "name": "Low Keep"},
+    {"index": 17, "name": "Width"},
+    {"index": 18, "name": "Trails", "steps": 1},
+    {"index": 19, "name": "Save Fav", "steps": 1},
+    {"index": 20, "name": "Gravity"},
+    {"index": 21, "name": "Weather"},
+    {"index": 22, "name": "Leak"},
+    {"index": 23, "name": "Ice"},
+    {"index": 24, "name": "Rust"},
+    {"index": 25, "name": "Swarm"},
+    {"index": 26, "name": "Clock", "steps": 2},
+    {"index": 27, "name": "Bend", "steps": 1}
+  ]
+}

@@ -1,0 +1,3 @@
+* Change: a lamp or a meter on the plug-in's own screen
+* Level: a lamp or a meter on the plug-in's own screen
+* Out: a lamp or a meter on the plug-in's own screen

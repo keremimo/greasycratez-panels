@@ -1,0 +1,40 @@
+{
+  "name": "Loomz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Loomz and its look by GreasyCratez",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Lmzz",
+    "name": "Loomz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "P1"},
+    {"index": 2, "name": "Volume"},
+    {"index": 3, "name": "Mix"},
+    {"index": 4, "name": "P2"},
+    {"index": 5, "name": "Algorithm", "steps": 31},
+    {"index": 6, "name": "Feed"},
+    {"index": 7, "name": "Loop"},
+    {"index": 8, "name": "Hold Mode", "steps": 1},
+    {"index": 9, "name": "EQ"},
+    {"index": 10, "name": "Hold", "steps": 1},
+    {"index": 11, "name": "Engage", "steps": 1},
+    {"index": 12, "name": "Quantise", "steps": 1},
+    {"index": 13, "name": "Stereo", "steps": 100},
+    {"index": 14, "name": "Sync", "steps": 1},
+    {"index": 15, "name": "Clock", "steps": 75},
+    {"index": 16, "name": "Duck", "steps": 100},
+    {"index": 17, "name": "Low Cut", "steps": 100},
+    {"index": 18, "name": "Address", "steps": 100},
+    {"index": 19, "name": "Stuck", "steps": 100},
+    {"index": 20, "name": "Cross", "steps": 100},
+    {"index": 21, "name": "Starve", "steps": 100},
+    {"index": 22, "name": "Chatter", "steps": 100},
+    {"index": 23, "name": "Float", "steps": 100},
+    {"index": 24, "name": "Wire", "steps": 2},
+    {"index": 25, "name": "Bend", "steps": 1}
+  ]
+}

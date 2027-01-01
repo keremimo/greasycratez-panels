@@ -1,0 +1,9 @@
+Full Screen: it takes the whole screen until a touch screen is tapped
+Tap: a tap on a touch screen
+Now Playing: a line of text on the plug-in's own screen
+Status: a line of text on the plug-in's own screen
+Style: the plug-in sets it from VISUAL
+Trip Folder: the plug-in sets it from PRESET
+Bar *: a piece of the picture on the plug-in's own screen
+Cap *: a piece of the picture on the plug-in's own screen
+Cell *: a piece of the picture on the plug-in's own screen

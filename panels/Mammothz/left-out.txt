@@ -1,0 +1,3 @@
+#80 Program: only shown on its own screen: a light, a meter or a line of text
+#84-90 Chord Notes .. Chord 6: the notes of the chord held, kept by its own chord key
+#91-110 Lamp 1-1 .. Program Name: only shown on its own screen: a light, a meter or a line of text

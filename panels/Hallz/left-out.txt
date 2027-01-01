@@ -1,0 +1,2 @@
+In Level *: a lamp or a meter on the plug-in's own screen
+Picture*: a piece of the picture on the plug-in's own screen

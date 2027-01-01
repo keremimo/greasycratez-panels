@@ -1,0 +1,4 @@
+#95-308 A Algorithm .. B4 Amp Mod: one operator of one layer of many: the panel sets the one picked, as the plug-in's own screen does
+#309-312 Op 1 Lamp .. Op 4 Lamp: where a finger is on a touch plate: the plug-in has no value to show for it
+#313-315 Voice Name A .. Edit Voice Name: one operator of one layer of many: the panel sets the one picked, as the plug-in's own screen does
+#357-500 Op 1 Graph 1 .. LCD 16: where a finger is on a touch plate: the plug-in has no value to show for it

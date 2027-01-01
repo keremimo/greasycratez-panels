@@ -1,0 +1,26 @@
+#146-150 S1 Pitch .. S1 Decay: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#153-156 S1 Low Boost .. S1 Last Step: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#158-162 S2 Pitch .. S2 Decay: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#165-168 S2 Low Boost .. S2 Last Step: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#170-174 S3 Pitch .. S3 Decay: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#177-180 S3 Low Boost .. S3 Last Step: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#182-186 S4 Pitch .. S4 Decay: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#189-192 S4 Low Boost .. S4 Last Step: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#194-198 N1 Pitch .. N1 Decay: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#201-204 N1 Low Boost .. N1 Last Step: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#206-210 N2 Pitch .. N2 Decay: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#213-216 N2 Low Boost .. N2 Last Step: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#218-222 CH Pitch .. CH Decay: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#225-228 CH Low Boost .. CH Last Step: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#230-234 OH Pitch .. OH Decay: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#237-240 OH Low Boost .. OH Last Step: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#242-246 CR Pitch .. CR Decay: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#249-252 CR Low Boost .. CR Last Step: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#254-258 CP Pitch .. CP Decay: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#261-264 CP Low Boost .. CP Last Step: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#443-445 Digit 1 .. Digit 3: where a finger is on a touch plate: the plug-in has no value to show for it
+#446 Read-out: only shown on its own screen: a light, a meter or a line of text
+#447-451 Peak .. Original Value: where a finger is on a touch plate: the plug-in has no value to show for it
+#452 Wave Lamps: only shown on its own screen: a light, a meter or a line of text
+#453-512 Motion Lamps .. AC Playhead: where a finger is on a touch plate: the plug-in has no value to show for it
+#514-523 Pad Synth 1 .. Pad Hand Clap: only shown on its own screen: a light, a meter or a line of text

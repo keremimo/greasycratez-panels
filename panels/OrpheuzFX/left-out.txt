@@ -1,0 +1,4 @@
+Flow*: a piece of the picture on the plug-in's own screen
+Glow*: a piece of the picture on the plug-in's own screen
+* Lamp: a lamp or a meter on the plug-in's own screen
+Plate *: where a finger is on a touch plate

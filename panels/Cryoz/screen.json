@@ -1,0 +1,40 @@
+{
+  "name": "Cryoz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Cryoz and its look by GreasyCratez",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Cryz",
+    "name": "Cryoz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Output"},
+    {"index": 1, "name": "Rate"},
+    {"index": 2, "name": "Space", "steps": 100},
+    {"index": 3, "name": "Level", "steps": 100},
+    {"index": 4, "name": "Depth", "steps": 100},
+    {"index": 5, "name": "Mix", "steps": 100},
+    {"index": 6, "name": "Feedback", "steps": 100},
+    {"index": 7, "name": "Engage", "steps": 1},
+    {"index": 8, "name": "Sync", "steps": 8},
+    {"index": 9, "name": "Width", "steps": 100},
+    {"index": 10, "name": "Voicing", "steps": 1},
+    {"index": 11, "name": "Grit", "steps": 100},
+    {"index": 12, "name": "Damp", "steps": 100},
+    {"index": 13, "name": "Low Keep", "steps": 100},
+    {"index": 14, "name": "Noise", "steps": 100},
+    {"index": 15, "name": "Duck", "steps": 100},
+    {"index": 16, "name": "Tails", "steps": 1},
+    {"index": 17, "name": "Freeze", "steps": 1},
+    {"index": 18, "name": "Lift", "steps": 100},
+    {"index": 19, "name": "Starve", "steps": 100},
+    {"index": 20, "name": "Leak", "steps": 100},
+    {"index": 21, "name": "Shuffle", "steps": 100},
+    {"index": 22, "name": "Drift", "steps": 100},
+    {"index": 23, "name": "Whine", "steps": 100},
+    {"index": 24, "name": "Loop", "steps": 2},
+    {"index": 25, "name": "Bend", "steps": 1}
+  ]
+}

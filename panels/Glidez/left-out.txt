@@ -1,0 +1,3 @@
+#77-87 Touch X .. Press Meter: where a finger is on a touch plate: the plug-in has no value to show for it
+#88 Note: only shown on its own screen: a light, a meter or a line of text
+#89-92 Light 1 On .. Light 4 On: on no page of its own screen: what a touch plate or a hand-drawn picture there sets

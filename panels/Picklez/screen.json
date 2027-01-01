@@ -1,0 +1,36 @@
+{
+  "name": "Picklez Panel",
+  "author": "GreasyCratez; panel kit by Kerem Kilic (Ellic Studio)",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Pklz",
+    "name": "Picklez",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Trim"},
+    {"index": 1, "name": "Drive"},
+    {"index": 2, "name": "Tone"},
+    {"index": 3, "name": "Level"},
+    {"index": 4, "name": "Engage", "steps": 1},
+    {"index": 5, "name": "Voice", "steps": 4},
+    {"index": 6, "name": "Bass"},
+    {"index": 7, "name": "Mids"},
+    {"index": 8, "name": "Blend"},
+    {"index": 9, "name": "Gate"},
+    {"index": 10, "name": "Bite"},
+    {"index": 11, "name": "Tight"},
+    {"index": 12, "name": "Boost", "steps": 1},
+    {"index": 13, "name": "Boost Amt"},
+    {"index": 14, "name": "Howl"},
+    {"index": 15, "name": "Starve"},
+    {"index": 16, "name": "Finger"},
+    {"index": 17, "name": "Cold Jt"},
+    {"index": 18, "name": "Ripple"},
+    {"index": 19, "name": "Leak"},
+    {"index": 20, "name": "Diodes", "steps": 2},
+    {"index": 21, "name": "Bend", "steps": 1}
+  ]
+}

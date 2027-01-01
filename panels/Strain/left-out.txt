@@ -1,0 +1,2 @@
+#96-98 Sample .. Info: only shown on its own screen: a light, a meter or a line of text
+#99-218 Wave 001 .. Wave 120: where a finger is on a touch plate: the plug-in has no value to show for it

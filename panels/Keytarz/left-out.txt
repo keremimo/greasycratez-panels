@@ -1,0 +1,5 @@
+#64 Program No: only shown on its own screen: a light, a meter or a line of text
+#85-117 Value .. Seq Cell 32: only shown on its own screen: a light, a meter or a line of text
+#118-119 Wave Pic 1 .. Wave Pic 2: where a finger is on a touch plate: the plug-in has no value to show for it
+#120 Seq Info: only shown on its own screen: a light, a meter or a line of text
+#121-312 Curve1 0 .. Filt 47: where a finger is on a touch plate: the plug-in has no value to show for it

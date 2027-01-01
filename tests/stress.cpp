@@ -89,7 +89,8 @@ int main(int argc, char** argv) {
             for (uint32_t x = 0; x < f.stride; ++x)
                 if ((pixels[size_t(y) * f.stride + x] == guard) != (x >= f.width)) fail("a pixel not drawn, or drawn past the width");
         f.redraw_all = 0;
-        if (t->draw(me, &f)) fail("drew again with nothing changed");
+        const std::vector<float> before(values, values + count);
+        if (t->draw(me, &f) && !std::memcmp(before.data(), values, count * sizeof(float))) fail("drew again with nothing changed");
         uint32_t handles[3];
         t->controls(me, handles);
         for (uint32_t h : handles)

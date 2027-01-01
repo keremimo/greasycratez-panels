@@ -1,0 +1,1 @@
+#69-72 Picture VCO1 .. Picture LPF: only shown on its own screen: a light, a meter or a line of text

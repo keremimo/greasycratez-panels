@@ -1,0 +1,4 @@
+#98-106 Frame 1 .. Playing Key: only shown on its own screen: a light, a meter or a line of text
+#107 Now: where a finger is on a touch plate: the plug-in has no value to show for it
+#108 Frame Bank: only shown on its own screen: a light, a meter or a line of text
+#109-113 Glow Pad .. Glow Shim: where a finger is on a touch plate: the plug-in has no value to show for it

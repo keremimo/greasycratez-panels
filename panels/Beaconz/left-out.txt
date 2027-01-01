@@ -1,0 +1,26 @@
+#43-44 1 Start .. 1 End: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#46-50 1 Half Speed .. 1 Formula: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#52-56 1 Lock .. 1 Filter: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#58-64 1 Resonance .. 1 To Swirl: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#66 1 Pan: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#70 1 Random Lock: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#73-74 2 Start .. 2 End: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#76-80 2 Half Speed .. 2 Formula: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#82-86 2 Lock .. 2 Filter: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#88-94 2 Resonance .. 2 To Swirl: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#96 2 Pan: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#100 2 Random Lock: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#103-104 3 Start .. 3 End: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#106-110 3 Half Speed .. 3 Formula: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#112-116 3 Lock .. 3 Filter: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#118-124 3 Resonance .. 3 To Swirl: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#126 3 Pan: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#130 3 Random Lock: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#133-134 4 Start .. 4 End: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#136-140 4 Half Speed .. 4 Formula: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#142-146 4 Lock .. 4 Filter: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#148-154 4 Resonance .. 4 To Swirl: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#156 4 Pan: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#160-292 4 Random Lock .. L6 Step 16: one deck or lane of many: the panel sets the one picked, as the plug-in's own screen does
+#347-351 Beam At .. Deck 4 Text: only shown on its own screen: a light, a meter or a line of text
+#369 Text status: only shown on its own screen: a light, a meter or a line of text

@@ -1,0 +1,2 @@
+#63-126 OSC Wave 01 .. SUB Wave 32: where a finger is on a touch plate: the plug-in has no value to show for it
+#127-128 OSC Pos .. SUB Pos: only shown on its own screen: a light, a meter or a line of text

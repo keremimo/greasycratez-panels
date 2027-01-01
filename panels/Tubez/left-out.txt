@@ -1,0 +1,3 @@
+Bar*: a piece of the picture on the plug-in's own screen
+Curve*: a piece of the picture on the plug-in's own screen
+Glass*: a piece of the picture on the plug-in's own screen

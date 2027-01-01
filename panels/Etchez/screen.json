@@ -1,0 +1,39 @@
+{
+  "name": "Etchez Panel",
+  "author": "Kerem Kilic (Ellic Studio); Etchez and its look by GreasyCratez",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Etcz",
+    "name": "Etchez",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Volume"},
+    {"index": 1, "name": "Draw X"},
+    {"index": 2, "name": "Draw Y"},
+    {"index": 3, "name": "Echo"},
+    {"index": 4, "name": "Rhythm"},
+    {"index": 5, "name": "Key", "steps": 11},
+    {"index": 6, "name": "Scale", "steps": 7},
+    {"index": 7, "name": "Chords", "steps": 7},
+    {"index": 8, "name": "Voice", "steps": 7},
+    {"index": 9, "name": "Groove", "steps": 7},
+    {"index": 10, "name": "Snap", "steps": 2},
+    {"index": 11, "name": "Swing"},
+    {"index": 12, "name": "Sweep", "steps": 3},
+    {"index": 13, "name": "Lead"},
+    {"index": 14, "name": "Pad"},
+    {"index": 15, "name": "Bass"},
+    {"index": 16, "name": "Space"},
+    {"index": 17, "name": "Lines Last", "steps": 4},
+    {"index": 18, "name": "Game Length", "steps": 3},
+    {"index": 19, "name": "Start Game", "steps": 1},
+    {"index": 20, "name": "Play Stop", "steps": 1},
+    {"index": 21, "name": "Shake", "steps": 1},
+    {"index": 22, "name": "Clear Scores", "steps": 1},
+    {"index": 23, "name": "Keep Playing", "steps": 1},
+    {"index": 895, "name": "Stop", "steps": 1}
+  ]
+}

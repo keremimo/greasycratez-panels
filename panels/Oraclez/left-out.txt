@@ -1,0 +1,2 @@
+#54-57 Chord 2 .. Chord 5: only shown on its own screen: a light, a meter or a line of text
+#60-64 Picture A .. Picture Prog: only shown on its own screen: a light, a meter or a line of text

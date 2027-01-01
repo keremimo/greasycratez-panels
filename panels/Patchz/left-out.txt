@@ -1,0 +1,1 @@
+#359-392 Row 1 Glow .. Step Lamp: only shown on its own screen: a light, a meter or a line of text

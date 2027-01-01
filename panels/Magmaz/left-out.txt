@@ -1,0 +1,2 @@
+#131-135 V1 Meter .. V5 Meter: where a finger is on a touch plate: the plug-in has no value to show for it
+#192 Seq Step: where a finger is on a touch plate: the plug-in has no value to show for it

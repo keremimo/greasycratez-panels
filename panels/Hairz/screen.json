@@ -1,0 +1,35 @@
+{
+  "name": "Hairz Panel",
+  "author": "GreasyCratez; panel kit by Kerem Kilic (Ellic Studio)",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Hrzz",
+    "name": "Hairz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Volume"},
+    {"index": 2, "name": "Fuzz"},
+    {"index": 3, "name": "Engage", "steps": 1},
+    {"index": 4, "name": "Guitar"},
+    {"index": 5, "name": "Type", "steps": 4},
+    {"index": 6, "name": "Pickup"},
+    {"index": 7, "name": "Bass"},
+    {"index": 8, "name": "Tone"},
+    {"index": 9, "name": "Blend"},
+    {"index": 10, "name": "Bias"},
+    {"index": 11, "name": "Battery"},
+    {"index": 12, "name": "Gate"},
+    {"index": 13, "name": "Blow Dry"},
+    {"index": 14, "name": "Static"},
+    {"index": 15, "name": "Split End"},
+    {"index": 16, "name": "Cowlick"},
+    {"index": 17, "name": "Comb"},
+    {"index": 18, "name": "Shed"},
+    {"index": 19, "name": "Part", "steps": 2},
+    {"index": 20, "name": "Bend", "steps": 1}
+  ]
+}

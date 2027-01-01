@@ -1,0 +1,4 @@
+Light ? ?: a piece of the picture on the plug-in's own screen
+Lit: a lamp or a meter on the plug-in's own screen
+Memory Lit: a lamp or a meter on the plug-in's own screen
+Touch ?: where a finger is on a touch plate

@@ -1,0 +1,41 @@
+{
+  "name": "Lagz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Lagz and its look by GreasyCratez",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Lagz",
+    "name": "Lagz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Mod", "steps": 100},
+    {"index": 2, "name": "Clock", "steps": 100},
+    {"index": 3, "name": "Volume", "steps": 100},
+    {"index": 4, "name": "P1", "steps": 100},
+    {"index": 5, "name": "P2", "steps": 100},
+    {"index": 6, "name": "Mix", "steps": 100},
+    {"index": 7, "name": "Loop", "steps": 100},
+    {"index": 8, "name": "Feed", "steps": 100},
+    {"index": 9, "name": "Tone", "steps": 100},
+    {"index": 10, "name": "Prog", "steps": 2},
+    {"index": 11, "name": "Left", "steps": 2},
+    {"index": 12, "name": "Bypass Mode", "steps": 2},
+    {"index": 13, "name": "Hold", "steps": 1},
+    {"index": 14, "name": "Engage", "steps": 1},
+    {"index": 15, "name": "Lock", "steps": 2},
+    {"index": 16, "name": "Stereo", "steps": 100},
+    {"index": 17, "name": "Duck", "steps": 100},
+    {"index": 18, "name": "Low Cut", "steps": 100},
+    {"index": 19, "name": "Slip", "steps": 100},
+    {"index": 20, "name": "Bit", "steps": 100},
+    {"index": 21, "name": "Cross", "steps": 100},
+    {"index": 22, "name": "Table", "steps": 100},
+    {"index": 23, "name": "Late", "steps": 100},
+    {"index": 24, "name": "Leak", "steps": 100},
+    {"index": 25, "name": "Line", "steps": 2},
+    {"index": 26, "name": "Bend", "steps": 1}
+  ]
+}

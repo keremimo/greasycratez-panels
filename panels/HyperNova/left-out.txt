@@ -1,0 +1,2 @@
+#2 Program: only shown on its own screen: a light, a meter or a line of text
+#5 ROM Status: only shown on its own screen: a light, a meter or a line of text

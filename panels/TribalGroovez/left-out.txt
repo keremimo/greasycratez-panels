@@ -1,0 +1,27 @@
+#154-155 1 Pitch .. 1 EG Time: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#158-163 1 Amp EG .. 1 Roll: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#165-166 2 Pitch .. 2 EG Time: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#169-174 2 Amp EG .. 2 Roll: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#176-177 3 Pitch .. 3 EG Time: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#180-185 3 Amp EG .. 3 Roll: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#187-188 4 Pitch .. 4 EG Time: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#191-196 4 Amp EG .. 4 Roll: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#198-199 5A Pitch .. 5A EG Time: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#202-207 5A Amp EG .. 5A Roll: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#209-210 5B Pitch .. 5B EG Time: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#213-218 5B Amp EG .. 5B Roll: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#220-221 6A Pitch .. 6A EG Time: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#224-229 6A Amp EG .. 6A Roll: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#231-232 6B Pitch .. 6B EG Time: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#235-240 6B Amp EG .. 6B Roll: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#242-243 S1 Glide .. S1 EG Time: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#246-251 S1 Amp EG .. S1 Roll: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#253-254 S2 Glide .. S2 EG Time: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#257-262 S2 Amp EG .. S2 Roll: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#264-271 S1 Cutoff .. S2 Drive: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#466-468 Digit 1 .. Digit 3: where a finger is on a touch plate: the plug-in has no value to show for it
+#469 Read-out: only shown on its own screen: a light, a meter or a line of text
+#470-474 Peak .. Original Value: where a finger is on a touch plate: the plug-in has no value to show for it
+#475-477 Wave Name .. Effect Name: only shown on its own screen: a light, a meter or a line of text
+#478-538 Motion Lamps .. SA Playhead: where a finger is on a touch plate: the plug-in has no value to show for it
+#540-549 Pad Part 1 .. Pad Synth 2: only shown on its own screen: a light, a meter or a line of text

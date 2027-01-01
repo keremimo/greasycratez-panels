@@ -1,0 +1,2 @@
+#133-139 Name A .. Sample Info: only shown on its own screen: a light, a meter or a line of text
+#148-215 Motion State .. Dot Y 24: where a finger is on a touch plate: the plug-in has no value to show for it

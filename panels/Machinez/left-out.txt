@@ -1,0 +1,4 @@
+#286-349 Kick Steps 1 .. Ride Steps 4: a drum's steps kept as one number: its step keys set them
+#374-379 Drum Name .. Face Shown: only shown on its own screen: a light, a meter or a line of text
+#380-397 Lamp 1 .. Steps Lamp: where a finger is on a touch plate: the plug-in has no value to show for it
+#399-414 Pad Kick .. Pad Ride: only shown on its own screen: a light, a meter or a line of text

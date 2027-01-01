@@ -1,0 +1,11 @@
+? Previous: SPACE A and SPACE B pick the same list
+? Next: SPACE A and SPACE B pick the same list
+Name ?: a line of text on the plug-in's own screen
+Info: a line of text on the plug-in's own screen
+Message: a line of text on the plug-in's own screen
+Your ?: a line of text on the plug-in's own screen
+Picked: a piece of the picture on the plug-in's own screen
+Tail Meter: a lamp or a meter on the plug-in's own screen
+Capture State: a lamp or a meter on the plug-in's own screen
+Tail ??: a piece of the picture on the plug-in's own screen
+Delete File: it erases a file after a question on the plug-in's own screen, which a panel hides

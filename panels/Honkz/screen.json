@@ -1,0 +1,34 @@
+{
+  "name": "Honkz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Honkz and its look by GreasyCratez",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Hnkz",
+    "name": "Honkz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Master"},
+    {"index": 1, "name": "Brass Vol"},
+    {"index": 2, "name": "Sensitivity"},
+    {"index": 3, "name": "Bass Vol"},
+    {"index": 4, "name": "Brass", "steps": 1},
+    {"index": 5, "name": "Harmonic", "steps": 1},
+    {"index": 6, "name": "Engage", "steps": 1},
+    {"index": 7, "name": "Gate"},
+    {"index": 8, "name": "Tone"},
+    {"index": 9, "name": "Low Keep"},
+    {"index": 10, "name": "Octave"},
+    {"index": 11, "name": "Mix"},
+    {"index": 12, "name": "Dent"},
+    {"index": 13, "name": "Spit"},
+    {"index": 14, "name": "Plunger"},
+    {"index": 15, "name": "Squawk"},
+    {"index": 16, "name": "Sub"},
+    {"index": 17, "name": "Sag"},
+    {"index": 18, "name": "Diode"},
+    {"index": 19, "name": "Bent", "steps": 1}
+  ]
+}

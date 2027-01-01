@@ -1,0 +1,2 @@
+#80-81 Poke X .. Poke Y: where a finger is on a touch plate: the plug-in has no value to show for it
+#84-91 Bits A .. Arm H: where a finger is on a touch plate: the plug-in has no value to show for it

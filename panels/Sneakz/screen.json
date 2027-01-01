@@ -1,0 +1,41 @@
+{
+  "name": "Sneakz Panel",
+  "author": "GreasyCratez; panel kit by Kerem Kilic (Ellic Studio)",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Snkz",
+    "name": "Sneakz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Output"},
+    {"index": 1, "name": "A Curve"},
+    {"index": 2, "name": "A Length"},
+    {"index": 3, "name": "D Curve"},
+    {"index": 4, "name": "D Length"},
+    {"index": 5, "name": "Level"},
+    {"index": 6, "name": "Auto Thresh"},
+    {"index": 7, "name": "Stomp", "steps": 1},
+    {"index": 8, "name": "Trigger", "steps": 1},
+    {"index": 9, "name": "Key Mode", "steps": 2},
+    {"index": 10, "name": "Clock", "steps": 5},
+    {"index": 11, "name": "Detect", "steps": 1},
+    {"index": 12, "name": "Restart", "steps": 1},
+    {"index": 13, "name": "Stereo", "steps": 2},
+    {"index": 14, "name": "Hold"},
+    {"index": 15, "name": "Floor"},
+    {"index": 16, "name": "Key Cut"},
+    {"index": 17, "name": "Steps"},
+    {"index": 18, "name": "Bounce"},
+    {"index": 19, "name": "Starve"},
+    {"index": 20, "name": "Thump"},
+    {"index": 21, "name": "Jitter"},
+    {"index": 22, "name": "Leak"},
+    {"index": 23, "name": "Law", "steps": 2},
+    {"index": 24, "name": "Bend", "steps": 1},
+    {"index": 25, "name": "Env Lamp"},
+    {"index": 26, "name": "Trig Lamp"}
+  ]
+}

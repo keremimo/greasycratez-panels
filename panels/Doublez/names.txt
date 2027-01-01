@@ -1,0 +1,4 @@
+1: Detune A
+2: Delay A
+5: Detune B
+6: Delay B

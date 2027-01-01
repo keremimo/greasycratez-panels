@@ -1,0 +1,29 @@
+#192-195 Env 1 Trigger 1 .. Env 1 Trigger 4: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#216-219 Env 2 Trigger 1 .. Env 2 Trigger 4: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#227-231 Env 3 Delay Sync .. Env 3 Release Sync: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#240-243 Env 3 Trigger 1 .. Env 3 Trigger 4: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#251-255 Env 4 Delay Sync .. Env 4 Release Sync: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#264-267 Env 4 Trigger 1 .. Env 4 Trigger 4: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#275-279 Env 5 Delay Sync .. Env 5 Release Sync: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#288-291 Env 5 Trigger 1 .. Env 5 Trigger 4: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#308-371 LFO 1 Step 1 .. LFO 1 Step 64: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#387-450 LFO 2 Step 1 .. LFO 2 Step 64: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#466-529 LFO 3 Step 1 .. LFO 3 Step 64: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#545-608 LFO 4 Step 1 .. LFO 4 Step 64: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#624-687 LFO 5 Step 1 .. LFO 5 Step 64: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#700-795 Route 1 Source .. Route 32 Depth: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#797-820 Macro 1 Dest 1 .. Macro 1 Depth 8: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#822-845 Macro 2 Dest 1 .. Macro 2 Depth 8: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#847-870 Macro 3 Dest 1 .. Macro 3 Depth 8: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#872-895 Macro 4 Dest 1 .. Macro 4 Depth 8: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#897-920 Macro 5 Dest 1 .. Macro 5 Depth 8: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#922-945 Macro 6 Dest 1 .. Macro 6 Depth 8: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#947-970 Macro 7 Dest 1 .. Macro 7 Depth 8: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#972-995 Macro 8 Dest 1 .. Macro 8 Depth 8: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#1034-1040 Scale Note 2 .. Scale Note 8: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#1048-1049 Ribbon Quantize .. Ribbon Wheel Vol: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#1051-1052 Pre-FX Preset .. Post-FX Preset: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#1063 Slide To: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#1084 Open List: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does
+#1090-1137 Scale Row 1 .. Scale Row 48: only shown on its own screen: a light, a meter or a line of text
+#1138 Arp Step: one step, trigger, route or macro row of many: the panel sets the one picked, as the plug-in's own screen does

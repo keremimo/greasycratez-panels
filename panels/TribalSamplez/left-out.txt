@@ -1,0 +1,29 @@
+#150-151 1 Pitch .. 1 Filter: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#154-161 1 Start .. 1 Roll: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#163-164 2 Pitch .. 2 Filter: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#167-174 2 Start .. 2 Roll: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#176-177 3 Pitch .. 3 Filter: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#180-187 3 Start .. 3 Roll: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#189-190 4 Pitch .. 4 Filter: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#193-200 4 Start .. 4 Roll: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#202-203 5 Pitch .. 5 Filter: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#206-213 5 Start .. 5 Roll: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#215-216 6A Pitch .. 6A Filter: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#219-226 6A Start .. 6A Roll: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#228-229 6B Pitch .. 6B Filter: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#232-239 6B Start .. 6B Roll: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#241-242 7A Pitch .. 7A Filter: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#245-252 7A Start .. 7A Roll: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#254-255 7B Pitch .. 7B Filter: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#258-265 7B Start .. 7B Roll: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#267-268 SL Pitch .. SL Filter: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#271-278 SL Start .. SL Roll: one part of many: the panel sets the one picked, as the plug-in's own screen does
+#474-476 Digit 1 .. Digit 3: where a finger is on a touch plate: the plug-in has no value to show for it
+#477 Read-out: only shown on its own screen: a light, a meter or a line of text
+#478-482 Peak .. Original Value: where a finger is on a touch plate: the plug-in has no value to show for it
+#483 Sample Name: only shown on its own screen: a light, a meter or a line of text
+#484 Sample Name 2: where a finger is on a touch plate: the plug-in has no value to show for it
+#485 Effect Name: only shown on its own screen: a light, a meter or a line of text
+#486-545 Motion Lamps .. AC Playhead: where a finger is on a touch plate: the plug-in has no value to show for it
+#547-556 Pad Part 1 .. Pad Slice: only shown on its own screen: a light, a meter or a line of text
+#565-569 File Status .. Resample Lamp: where a finger is on a touch plate: the plug-in has no value to show for it

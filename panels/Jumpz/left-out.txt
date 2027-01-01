@@ -1,0 +1,2 @@
+#12-18 Chord 2 .. Chord 8: only shown on its own screen: a light, a meter or a line of text
+#73-74 Lamps 1-4 .. Lamps 5-8: only shown on its own screen: a light, a meter or a line of text

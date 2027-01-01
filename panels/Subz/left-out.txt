@@ -1,0 +1,6 @@
+* Lamps: a lamp or a meter on the plug-in's own screen
+Hz: a line of text on the plug-in's own screen
+Note: a line of text on the plug-in's own screen
+Synthesize: a lamp or a meter on the plug-in's own screen
+In *: a piece of the picture on the plug-in's own screen
+Low [0-9]*: a piece of the picture on the plug-in's own screen

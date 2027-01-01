@@ -1,0 +1,2 @@
+#24-894 State .. Tile 768: where a finger is on a touch plate: the plug-in has no value to show for it
+#896 Stopped: where a finger is on a touch plate: the plug-in has no value to show for it

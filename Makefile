@@ -1,13 +1,13 @@
 # SPDX-License-Identifier: MIT
 # Copyright (C) 2026 Kerem Kilic (Ellic Studio)
 # GreasyCratez Panels: companion screens on the Sample Plugin SDK (sdk/, a submodule).
-#   make fetch      the effects (effects.txt) and inMusic's SDK into build/upstream, to check and preview against
+#   make fetch      the plug-ins (effects.txt) and inMusic's SDK into build/upstream, to check and preview against
 #   make json       panels/*/screen.json again, from the effects' own parameter lists
 #   make check      every parameter on its panel once, screen.json up to date
 #   make pictures   every page of every panel, run against the real effect on this computer: pictures/
 #   make package    dist/<Effect> Panel/, the folders for the MPC Sample (Melodee: Melodee/Plugin Screens/ on the card)
 #   make zip        dist/GreasyCratez-Panels-<version>.zip
-VERSION := 0.2.0
+VERSION := 0.3.0
 PANELS := $(patsubst panels/%/panel.cpp,%,$(wildcard panels/*/panel.cpp))
 OWN := MoodRing
 # on the kit: all but the ones with code of their own
@@ -38,20 +38,25 @@ build/%/params.tsv: tools/params.cpp tools/native.sh $(UP)/%/.tag
 build/%/effect.so: tools/native.sh $(UP)/%/.tag
 	sh tools/native.sh $* effect
 
-json: $(PANELS:%=build/%/params.tsv)
-	for p in $(PANELS); do $(PYTHON) tools/panel.py json $$p build/$$p/params.tsv $(VERSION) > panels/$$p/screen.json || exit 1; done
+json: $(PANELS:%=json-%)
+json-%: build/%/params.tsv
+	$(PYTHON) tools/panel.py json $* build/$*/params.tsv $(VERSION) > panels/$*/screen.json
 
-check: $(PANELS:%=build/%/params.tsv) $(KITTED:%=build/%/describe.tsv)
-	@for p in $(KITTED); do $(PYTHON) tools/panel.py check $$p build/$$p/params.tsv build/$$p/describe.tsv > build/$$p/places.txt \
-	  && $(PYTHON) tools/panel.py json $$p build/$$p/params.tsv $(VERSION) | diff -q - panels/$$p/screen.json > /dev/null \
-	  && echo "$$p ok" || { echo "$$p: failed (or screen.json out of date: make json)"; exit 1; }; done
-	@for p in $(filter $(OWN),$(PANELS)); do $(PYTHON) tools/panel.py json $$p build/$$p/params.tsv $(VERSION) | diff - panels/$$p/screen.json > /dev/null && echo "$$p ok (screen.json)" || { echo "$$p: screen.json out of date: make json"; exit 1; }; done
+# Each panel's checks are targets of their own: make -j8 runs them side by side.
+check: $(PANELS:%=check-%)
+check-%: build/%/params.tsv build/%/describe.tsv
+	@$(PYTHON) tools/panel.py check $* build/$*/params.tsv build/$*/describe.tsv > build/$*/places.txt
+	@$(PYTHON) tools/panel.py json $* build/$*/params.tsv $(VERSION) | diff -q - panels/$*/screen.json > /dev/null || { echo "$*: screen.json out of date: make json"; exit 1; }
+	@echo "$* ok"
+check-$(OWN): check-%: build/%/params.tsv
+	@$(PYTHON) tools/panel.py json $* build/$*/params.tsv $(VERSION) | diff - panels/$*/screen.json > /dev/null && echo "$* ok (screen.json)" || { echo "$*: screen.json out of date: make json"; exit 1; }
 
 preview:
 	$(MAKE) -C sdk build/sample-preview build/sample-companion-helper
 
-pictures: preview $(PANELS:%=build/%/panel.so) $(PANELS:%=build/%/effect.so)
-	@for p in $(PANELS); do sh tools/pictures.sh $$p || exit 1; done
+pictures: $(PANELS:%=pictures-%)
+pictures-%: build/%/panel.so build/%/effect.so | preview
+	@sh tools/pictures.sh $*
 
 # Random use at every size with the sanitizers, then every control on the real effect.
 build/%/stress: panels/%/panel.cpp tests/stress.cpp $(KIT)
@@ -60,8 +65,10 @@ build/%/stress: panels/%/panel.cpp tests/stress.cpp $(KIT)
 build/%/speed: panels/%/panel.cpp tests/stress.cpp $(KIT)
 	@mkdir -p $(@D)
 	$(CXX) -std=c++20 -O2 -Isdk/include $< tests/stress.cpp -o $@
-test: check pictures $(PANELS:%=build/%/stress)
-	@for p in $(PANELS); do printf '%s: ' $$p; build/$$p/stress $$(grep -c index panels/$$p/screen.json) 4000 || exit 1; case " $(OWN) " in *" $$p "*) ;; *) $(PYTHON) tests/edits.py $$p || exit 1;; esac; done
+test: $(PANELS:%=test-%)
+test-%: check-% pictures-% build/%/stress
+	@build/$*/stress $$(grep -c index panels/$*/screen.json) 4000 > build/$*/stress.txt && echo "$*: $$(cat build/$*/stress.txt)" || { echo "$*: stress failed"; cat build/$*/stress.txt; exit 1; }
+	@case " $(OWN) " in *" $* "*) ;; *) $(PYTHON) tests/edits.py $*;; esac
 speed: $(PANELS:%=build/%/speed) $(PANELS:%=build/%/params.tsv)
 	@for p in $(PANELS); do printf '%s: ' $$p; build/$$p/speed $$(grep -c index panels/$$p/screen.json) 3000 || exit 1; done
 .PHONY: test speed

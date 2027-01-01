@@ -9,7 +9,7 @@ namespace {
 enum : int { Level, Color, Time, Cluster, TiltEQ, Feedback, Wet, Scale, Motion, Mode, Voicing, State, Tap, On, Hold,
              Stop, Clear, Texture, Rate, Depth, Crossover, Diffuse, Dry, Spread, HalfRate, DiffType, Boost12, AfterRec,
              ScaleIgn, Step, Trails, DryKill, DryClean, Sync, Division, Preset, SaveLeft, SaveRight, Clock, BitRot,
-             Starve, Finger, Dropout, Loopback, Diodes, Bend, Params };
+             Starve, Finger, Dropout, Loopback, Diodes, Bend, Feel, Params };
 
 const Theme theme {
     {rgb(92, 100, 108), rgb(68, 74, 82), rgb(244, 246, 248), rgb(211, 214, 217), rgb(192, 168, 248), rgb(20, 18, 22)},
@@ -24,7 +24,7 @@ const Page pages[] {
         {knob(Color, "COLOR"), knob(Time, "TIME"), knob(Cluster, "CLUSTER")},
         {knob(TiltEQ, "TILT EQ"), knob(Feedback, "FEEDBACK"), knob(Wet, "WET")},
         {list(Scale, "SCALE"), list(Motion, "MOTION"), list(Mode, "MODE")},
-        {list(Voicing, "VOICING"), list(State, "STATE"), none()}},
+        {list(Voicing, "VOICING"), list(State, "STATE"), list(Feel, "FEEL")}},
      {56, 56, 44, 44}},
     {"KEYS", Side::Face, 3, {
         {toggle(Hold, "HOLD"), toggle(Stop, "STOP"), toggle(Clear, "CLEAR")},

@@ -1,0 +1,4 @@
+Grid: a piece of the picture on the plug-in's own screen
+High Points: a piece of the picture on the plug-in's own screen
+Place: a piece of the picture on the plug-in's own screen
+Ray*: a piece of the picture on the plug-in's own screen

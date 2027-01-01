@@ -1,0 +1,4 @@
+#90-99 Lit Types .. Lit Keys 8: where a finger is on a touch plate: the plug-in has no value to show for it
+#100 Chord Name: only shown on its own screen: a light, a meter or a line of text
+#101 Chord Notes: where a finger is on a touch plate: the plug-in has no value to show for it
+#102 Chord Info: only shown on its own screen: a light, a meter or a line of text

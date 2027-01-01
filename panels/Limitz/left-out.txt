@@ -1,0 +1,7 @@
+Cut *: a piece of the picture on the plug-in's own screen
+History*: a piece of the picture on the plug-in's own screen
+Integrated: a lamp or a meter on the plug-in's own screen
+Most Cut: a lamp or a meter on the plug-in's own screen
+Needle: a lamp or a meter on the plug-in's own screen
+Short Term: a lamp or a meter on the plug-in's own screen
+True Peak: a lamp or a meter on the plug-in's own screen

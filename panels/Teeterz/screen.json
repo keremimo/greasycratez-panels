@@ -1,0 +1,41 @@
+{
+  "name": "Teeterz Panel",
+  "author": "GreasyCratez; panel kit by Kerem Kilic (Ellic Studio)",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Tetz",
+    "name": "Teeterz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Volume"},
+    {"index": 1, "name": "Time"},
+    {"index": 2, "name": "Space", "steps": 100},
+    {"index": 3, "name": "Shape", "steps": 7},
+    {"index": 4, "name": "Balance", "steps": 200},
+    {"index": 5, "name": "Level A"},
+    {"index": 6, "name": "Level B"},
+    {"index": 7, "name": "Side", "steps": 2},
+    {"index": 8, "name": "Link", "steps": 8},
+    {"index": 9, "name": "Tap", "steps": 1},
+    {"index": 10, "name": "Engage", "steps": 1},
+    {"index": 11, "name": "Swap", "steps": 1},
+    {"index": 12, "name": "Sync", "steps": 2},
+    {"index": 13, "name": "Range", "steps": 1},
+    {"index": 14, "name": "Flip B", "steps": 1},
+    {"index": 15, "name": "Straight", "steps": 1},
+    {"index": 16, "name": "Edge", "steps": 100},
+    {"index": 17, "name": "Skew", "steps": 200},
+    {"index": 18, "name": "Restart", "steps": 1},
+    {"index": 19, "name": "Stagger", "steps": 100},
+    {"index": 20, "name": "Stick", "steps": 100},
+    {"index": 21, "name": "Skip", "steps": 100},
+    {"index": 22, "name": "Leak", "steps": 100},
+    {"index": 23, "name": "Thump", "steps": 100},
+    {"index": 24, "name": "Drop", "steps": 100},
+    {"index": 25, "name": "Ratchet", "steps": 2},
+    {"index": 26, "name": "Bend", "steps": 1}
+  ]
+}

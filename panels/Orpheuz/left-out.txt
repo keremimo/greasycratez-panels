@@ -1,0 +1,2 @@
+#67-96 Plate 1 Across .. Output Lamp: where a finger is on a touch plate: the plug-in has no value to show for it
+#97-104 Played Note 1 .. Played Note 8: only shown on its own screen: a light, a meter or a line of text

@@ -6,7 +6,8 @@
 // with KIT_PANEL(spec). kit/README.md says how to write one.
 //
 // Minus / Plus turn pages, the wheel picks a row (on a DIP page a switch, on a program page a program), K1-K3 turn the
-// row's three controls, Push flips the page's main switch. In an effect chain the host keeps all but K1-K3, and the
+// row's three controls, Push flips the page's main switch. On a file page the wheel moves through the plug-in's own file
+// list and Push opens a folder or loads a file; on a step page the wheel picks a step and Push flips it. In an effect chain the host keeps all but K1-K3, and the
 // strip shows the row in hand.
 //
 // The library needs only the C library: no exceptions, no allocation but the panel itself.
@@ -14,6 +15,7 @@
 #include <sample_companion.h>
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -212,11 +214,24 @@ constexpr Control foot_off(int h, const char* l) { return {Kind::Foot, h, l, {},
 constexpr Control wordmark_of(const char* l) { return {Kind::Mark, -1, l, {}, false}; }
 constexpr bool turns(const Control& c) { return c.kind != Kind::None && c.kind != Kind::Mark; }
 
-enum class Side : uint8_t { Face, Dark, Board, Dips };
+enum class Side : uint8_t { Face, Dark, Board, Dips, Files, Steps };
 struct Area { int x, y, w, h; };
 // A panel's own drawing, in `at`. A backdrop gets the rows' tops too: rows[0] .. rows[n], the last one's end.
 using Draw = void (*)(Canvas&, const Shown&, const Area& at);
 using Backdrop = void (*)(Canvas&, const Shown&, const int* rows, int count);
+// A plug-in's own file browser, as the parameters behind its screen's keys: `count` lines whose text is a name, a key for
+// each, and keys to go up a folder and through the list. Each flip of a key is one press (GreasyCratez's gc_browser.h, and
+// the samplers' own lists).
+struct Files {
+    int line, key, count;      // the first line's and the first key's handle
+    int path;                  // its text says where the list is
+    int up, back, on;          // up a folder; a page back and on, or with `middle` a line back and on
+    int load = -1;             // loads the file last picked; -1: picking it again does
+    int middle = -1;           // the plug-in itself keeps this line in hand; -1: the panel does
+};
+// Switches in rows of eight, from `first` on or as `handles` lists them.
+struct Steps { int first, count; const short* handles = nullptr; int at(int i) const { return handles ? handles[i] : first + i; } };
+constexpr int up_line = -1;    // Shown::dip on a file page: the path line, where Push goes up a folder
 struct Page {
     const char* tab;
     Side side;
@@ -229,6 +244,8 @@ struct Page {
     Backdrop backdrop = nullptr; // over the page's colour, under the controls
     bool programs = false;     // the wheel picks the plug-in's program; the one row stays in hand
     int bars = -1, bar_count = 0; // in place of a banner: this many parameters from `bars` on, as bars
+    const Files* files = nullptr; // Side::Files. The page's one row stays in hand
+    const Steps* steps = nullptr; // Side::Steps. The same
 };
 struct Dip { int handle; /* -1: no switch there */ const char* legend; const char* note; const char* off = "OFF"; const char* on = "ON"; };
 struct Status { int led; int word; bool lit_off = false; }; // the strip's top line: a lamp (-1 none) and a parameter's text (-1 none)
@@ -241,8 +258,20 @@ struct Spec {
     Status status[2];
     const Dip* dips = nullptr; // sixteen, two banks of eight; a second bank with no switch is not drawn
     const char* banks[2] {"", ""};
-    int jump = 1;              // pages one click of Shift + wheel turns, when more than 1
+    int jump = 1;              // pages one click of Shift + wheel turns, when more than 1; by_section: to the next name
 };
+constexpr int by_section = -1; // pages named alike but for a number after them ("FILTER", "FILTER 2") are a section
+inline size_t section_length(const char* tab) {
+    size_t n = std::strlen(tab);
+    if (n > 2 && tab[n - 1] >= 'B' && tab[n - 1] <= 'Z' && tab[n - 2] >= '0' && tab[n - 2] <= '9') --n; // "OSC 1B"
+    const size_t all = n;
+    while (n > 1 && tab[n - 1] >= '0' && tab[n - 1] <= '9') --n;
+    return n > 1 && n < all && tab[n - 1] == ' ' ? n - 1 : all;
+}
+inline bool same_section(const char* a, const char* b) {
+    const size_t n = section_length(a);
+    return n == section_length(b) && !std::strncmp(a, b, n);
+}
 // The next switch there is from `at`, `by` switches on.
 inline int step_dip(const Dip* dips, int at, int by) {
     for (int n = std::abs(by); n; --n)
@@ -479,6 +508,14 @@ inline void draw_bent(Canvas& g, const Shown& s, const Theme& t, const Control& 
     }
     const int top = int(y + h / 2) - (small.height + 24) / 2;
     g.fit(int(x + w / 2), top, c.label, b.dim, small, int(w) - 8);
+    if (c.kind == Kind::List) {
+        const float py = float(top + small.height + 2), bx = x + 10, bw = w - 20;
+        g.rrect(x + 6, py, w - 12, 18, 4, rgb(12, 12, 14));
+        g.fit(int(x + w / 2), int(py) + (18 - value.height) / 2, s.text[c.handle], white, value, int(w) - 20);
+        g.disc(bx + s.value[c.handle] * bw, py + 20, 2, b.bend);
+        if (pot >= 0) mark(g, bx + float(pot) / 127 * bw, py + 20);
+        return;
+    }
     draw_words(g, s, c, {int(x) + 6, top + small.height + 2, int(w) - 12, 18}, ink, b.bend, white, 4, false, pot);
 }
 
@@ -532,6 +569,11 @@ struct Panel {
     const sample_companion_host_t* host;
     int page = 0, row = 0, dip = 0;
     int asked = -1, asked_from = -1; // a program asked for, until the host's copy moves
+    int owed = 0, owed_key[2] {-1, -1}; // presses a fast wheel left to make, of the keys back and on
+    std::chrono::steady_clock::time_point pressed {};
+    int asks = 0; // how often a file list's lines were read again since its last press; 0: no need to
+    uint32_t said = 0; // what they said at the press
+    std::chrono::steady_clock::time_point listed {};
     bool drawn = false;
     Shown shown;
 };
@@ -569,6 +611,12 @@ inline void draw_tabs(Canvas& g, const Spec& spec, const Shown& s, int page) {
         char word[48];
         std::snprintf(word, sizeof(word), "%s%s%s", name, name[0] ? " " : "", lit ? "ON" : "OFF");
         g.text(pw + 28, ty, word, lit ? ink.text : soft, small);
+    }
+    if (spec.page_count > 24) { // too many for dots
+        char place[16];
+        std::snprintf(place, sizeof(place), "%d / %d", page + 1, spec.page_count);
+        g.text(g.w() - 8 - g.width(place, small), ty, place, soft, small);
+        return;
     }
     const float pitch = std::min(11.0f, float(g.w() - pw - (pg.push >= 0 && !pg.programs ? 84 : 36)) / float(std::max(1, spec.page_count - 1)));
     for (int i = 0; i < spec.page_count; ++i)
@@ -628,6 +676,80 @@ inline void draw_dips(Canvas& g, const Spec& spec, const Shown& s, int top, bool
     if (ny + value.height + small.height <= g.h()) g.fit(w / 2, ny + value.height, d.note, ink.soft, small, w - 8);
 }
 
+// The plug-in's file list: the path on top, then its lines. The one in hand is lit; with the path in hand, Push goes up.
+inline void draw_files(Canvas& g, const Shown& s, const Page& pg, const Ink& ink, Area at) {
+    const Files& f = *pg.files;
+    const int x = at.x + 6, w = at.w - 12, hand = f.middle >= 0 ? f.middle : s.dip, head = small.height + 2;
+    g.rrect(float(x), float(at.y + 2), float(w), float(at.h - 4), 5, mix(ink.lo, black, 0.82f));
+    const bool up = f.middle < 0 && s.dip == up_line;
+    if (up) g.rrect(float(x + 2), float(at.y + 3), float(w - 4), float(head), 3, ink.pick);
+    const uint32_t name = rgb(240, 240, 236), dim = rgb(168, 168, 164);
+    const char* place = f.path >= 0 && s.text[f.path][0] ? s.text[f.path] : "FILES";
+    g.text(x + 8, at.y + 4, place, up ? ink.on_pick : name, small);
+    const char* hint = f.middle >= 0 ? "Shift + wheel: folder up" : up ? "Push: folder up" : "";
+    if (g.width(place, small) + g.width(hint, small) < w - 26) g.text(x + w - 8 - g.width(hint, small), at.y + 4, hint, up ? ink.on_pick : dim, small);
+    const int top = at.y + 3 + head, room = at.h - 6 - head;
+    int from = 0, lines = std::min(f.count, room / (small.height + 1)); // the strip shows the lines round the one in hand
+    if (lines < 1) return;
+    if (lines < f.count) from = std::clamp(hand - lines / 2, 0, f.count - lines);
+    for (int i = 0; i < lines; ++i) {
+        const int y0 = top + i * room / lines, h = (i + 1) * room / lines - i * room / lines, n = from + i;
+        const char* text = s.text[f.line + n];
+        const bool lit = n == hand;
+        if (lit) g.rrect(float(x + 2), float(y0), float(w - 4), float(h - 1), 3, ink.pick);
+        char cut[32];
+        std::snprintf(cut, sizeof(cut), "%s", text);
+        for (size_t len = std::strlen(cut); len > 2 && g.width(cut, small) > w - 20; --len) cut[len - 1] = 0, cut[len - 2] = '.';
+        g.text(x + 10, y0 + (h - small.height) / 2, cut, lit ? ink.on_pick : name, small);
+    }
+}
+inline void draw_steps(Canvas& g, const Shown& s, const Theme& t, const Page& pg, const Ink& ink, Area at) {
+    const Steps& p = *pg.steps;
+    const int rows = (p.count + 7) / 8, pitch = (at.w - 12) / 8;
+    const int high = std::min(at.h / std::max(1, rows), 40), top = at.y + (at.h - rows * high) / 2;
+    for (int i = 0; i < p.count; ++i) {
+        const float x = float(at.x + 6 + i % 8 * pitch + 2), y = float(top + i / 8 * high + 3), w = float(pitch - 4), h = float(high - 6);
+        const bool on = s.on(p.at(i));
+        if (on) g.rrect(x, y, w, h, 4, t.led);
+        else g.rrect(x, y, w, h, 4, mix(ink.lo, black, i / 4 % 2 ? 0.28f : 0.5f));
+        char n[8];
+        std::snprintf(n, sizeof(n), "%d", i + 1);
+        g.centre(int(x + w / 2), int(y + (h - float(small.height)) / 2), n, on ? (((t.led >> 8) & 255) > 120 ? black : white) : rgb(190, 190, 186), small);
+        if (i == s.dip) g.rrect(x - 2, y - 2, w + 4, h + 4, 5, ink.pick, 1, 2);
+    }
+}
+// An envelope from its four knobs, attack, decay, sustain and release: as far along as each knob is turned.
+inline void draw_env(Canvas& g, const Shown& s, const Ink& ink, int a, int d, int sustain, int r, Area at) {
+    const int x = at.x + 10, y = at.y + 3, w = at.w - 20, h = at.h - 7;
+    g.rrect(float(x), float(y), float(w), float(h), 5, mix(ink.lo, black, 0.6f));
+    g.rrect(float(x), float(y), float(w), float(h), 5, ink.soft, 0.5f, 1);
+    const float part = float(w - 16) / 4, top = float(y + 7), base = float(y + h - 6), level = base - s.value[sustain] * (base - top);
+    float px[5] {float(x + 8)}, py[5] {base, top, level, level, base};
+    px[1] = px[0] + 2 + s.value[a] * part, px[2] = px[1] + 2 + s.value[d] * part, px[3] = float(x + w - 8) - 2 - s.value[r] * part - 2, px[4] = px[3] + 2 + s.value[r] * part;
+    for (int i = 0; i < 4; ++i) {
+        const int from = int(px[i]), to = std::max(from + 1, int(px[i + 1]));
+        for (int xx = from; xx < to; ++xx) {
+            const int yy = int(py[i] + (py[i + 1] - py[i]) * float(xx - from) / float(to - from));
+            g.fill(xx, yy, 1, int(base) - yy, ink.pick, 0.25f);
+        }
+        g.line(px[i], py[i], px[i + 1], py[i + 1], 2, ink.pick);
+    }
+    for (int i = 1; i < 4; ++i) g.disc(px[i], py[i], 2.8f, white);
+}
+// The plug-in's sound: its name and its place in the list, with arrows, as the wheel picks it.
+inline void draw_sound(Canvas& g, const Shown& s, const Ink& ink, Area at) {
+    const int x = at.x + 8, y = at.y + 3, w = at.w - 16, h = at.h - 6, cx = at.x + at.w / 2, mid = y + h / 2;
+    const uint32_t name = rgb(246, 246, 242), dim = rgb(170, 170, 166);
+    g.rrect(float(x), float(y), float(w), float(h), 6, mix(ink.lo, black, 0.6f));
+    g.rrect(float(x), float(y), float(w), float(h), 6, ink.pick, 0.9f, 1.4f);
+    for (int i = 0; i < 7; ++i) for (int side : {-1, 1}) g.fill(cx + side * (w / 2 - 12) - side * i - (side > 0 ? 0 : 1) + side * 3, mid - i, 1, 2 * i + 1, ink.pick);
+    char place[40];
+    std::snprintf(place, sizeof(place), "SOUND  %d / %d", s.program + 1, s.programs);
+    const int top = mid - (value.height + small.height) / 2;
+    g.fit(cx, top, s.program_name[0] ? s.program_name : "-", name, value, w - 50);
+    g.centre(cx, top + value.height, s.program >= 0 ? place : "SOUND", dim, small);
+}
+
 inline void draw_page(const Spec& spec, const Shown& s, const sample_screen_frame_t& f) {
     Canvas g {f};
     const Theme& t = *spec.theme;
@@ -659,6 +781,11 @@ inline void draw_page(const Spec& spec, const Shown& s, const sample_screen_fram
     if (compact) draw_strip_line(g, spec, s, s.page);
     else draw_tabs(g, spec, s, s.page);
     if (dips) { draw_dips(g, spec, s, top, compact); return; }
+    if ((pg.files || pg.steps) && !compact) { // in the strip only K1-K3 are the panel's: it shows their row
+        const Area at {0, top, w, y[0] - top};
+        if (pg.files) draw_files(g, s, pg, ink, at);
+        else draw_steps(g, s, t, pg, ink, at);
+    }
     for (int r = 0; r < pg.rows; ++r) {
         if (compact && r != s.row) continue;
         const bool focused = r == s.row;
@@ -705,6 +832,7 @@ template <const Spec& spec> struct Companion {
     }
     static bool draw(void* me, const sample_screen_frame_t* f) {
         auto& p = self(me);
+        if (p.owed) press_owed(p);
         static Shown now; // one thread calls (sample_companion.h)
         std::memset(static_cast<void*>(&now), 0, sizeof(now));
         for (int i = 0; i < spec.params; ++i) {
@@ -717,6 +845,7 @@ template <const Spec& spec> struct Companion {
         now.program = program(p, prog);
         now.programs = int(prog.count);
         std::snprintf(now.program_name, sizeof(now.program_name), "%s", prog.name);
+        if (p.asks) read_again(p, now);
         now.page = p.page, now.row = p.row, now.dip = p.dip;
         for (int k = 0; k < 3; ++k) { now.pots[k] = f->pots[k]; now.live[k] = f->pots_live[k]; }
         now.width = f->width, now.height = f->height, now.area = f->area;
@@ -730,9 +859,86 @@ template <const Spec& spec> struct Companion {
         sample_companion_param_t v {};
         if (handle >= 0 && p.host->param(p.host->host, uint32_t(handle), &v)) p.host->set(p.host->host, uint32_t(handle), v.value >= 0.5f ? 0.0f : 1.0f);
     }
+    // A key is pressed by a flip, and two flips before the plug-in looks are none: presses go out one at a time.
+    static void press_owed(Panel& p) {
+        const auto now = std::chrono::steady_clock::now();
+        if (now - p.pressed >= std::chrono::milliseconds(60)) {
+            flip(p, p.owed_key[p.owed > 0]);
+            p.owed += p.owed > 0 ? -1 : 1;
+            p.pressed = now;
+        }
+        if (p.owed && p.host->redraw) p.host->redraw(p.host->host);
+    }
+    // A host reads a parameter's text again when its value moves, and a list that says something new need not move any. So
+    // after a press the lines, which only show, are moved by hand until what they say has changed, or for four seconds.
+    static uint32_t lines_of(const Files& f, const Shown& s) {
+        uint32_t sum = 2166136261u;
+        auto add = [&](int h) { if (h >= 0) for (const char* c = s.text[h]; ; ++c) { sum = (sum ^ uint8_t(*c)) * 16777619u; if (!*c) break; } };
+        for (int i = 0; i < f.count; ++i) add(f.line + i);
+        add(f.path);
+        return sum;
+    }
+    static void list_changes(Panel& p, const Files& f) {
+        p.asks = 1, p.said = lines_of(f, p.shown), p.listed = std::chrono::steady_clock::now();
+        if (p.host->redraw) p.host->redraw(p.host->host);
+    }
+    static void read_again(Panel& p, const Shown& now) {
+        static constexpr int after[] {0, 120, 350, 800, 1800, 4000};
+        const Files* f = spec.pages[p.page].files;
+        if (!f) { p.asks = 0; return; }
+        if (std::chrono::steady_clock::now() - p.listed >= std::chrono::milliseconds(after[p.asks])) {
+            const bool changed = lines_of(*f, now) != p.said;
+            for (int i = 0; i < f->count; ++i) flip(p, f->line + i);
+            flip(p, f->path);
+            p.asks = changed || p.asks == 5 ? 0 : p.asks + 1; // once more after the first change: a list comes line by line
+        }
+        if (p.asks && p.host->redraw) p.host->redraw(p.host->host);
+    }
+    static void owe(Panel& p, const Files& f, int by) {
+        p.owed = std::clamp(p.owed + by, -12, 12);
+        p.owed_key[0] = f.back >= 0 || f.middle < 0 ? f.back : f.key + f.middle - 1; // no key for it: the line above's own
+        p.owed_key[1] = f.on >= 0 || f.middle < 0 ? f.on : f.key + f.middle + 1;
+        press_owed(p);
+        list_changes(p, f);
+    }
     static void turn_page(Panel& p, int by) {
         p.page = std::clamp(p.page + by, 0, spec.page_count - 1);
-        if (spec.pages[p.page].rows) p.row = std::min(p.row, spec.pages[p.page].rows - 1); // DIPS keeps the row
+        p.owed = 0;
+        const Page& pg = spec.pages[p.page];
+        if (pg.rows) p.row = std::min(p.row, pg.rows - 1); // DIPS keeps the row
+        if (pg.files) p.dip = std::clamp(p.dip, 0, pg.files->count - 1);
+        else if (pg.steps) p.dip = std::clamp(p.dip, 0, pg.steps->count - 1);
+        else if (pg.side == Side::Dips) { p.dip = std::clamp(p.dip, 0, 15); if (spec.dips[p.dip].handle < 0) p.dip = step_dip(spec.dips, 0, 1); }
+    }
+    static void turn_section(Panel& p, int by) {
+        auto joined = [](int page) { return same_section(spec.pages[page - 1].tab, spec.pages[page].tab); }; // to the page before it
+        int to = p.page;
+        for (; by > 0; --by) {
+            int next = to + 1;
+            while (next < spec.page_count && joined(next)) ++next;
+            if (next < spec.page_count) to = next;
+        }
+        for (; by < 0; ++by) { // this section's first page, then the one before's
+            to = std::max(0, to - 1);
+            while (to > 0 && joined(to)) --to;
+        }
+        turn_page(p, to - p.page);
+    }
+    static void wheel_files(Panel& p, const Files& f, int by, bool up) {
+        if (up) { if (by < 0) { flip(p, f.up); list_changes(p, f); } return; }
+        if (f.middle >= 0) { owe(p, f, by); return; }
+        for (; by; by += by > 0 ? -1 : 1) {
+            p.dip += by > 0 ? 1 : -1;
+            if (p.dip >= f.count) { p.dip = 0; owe(p, f, 1); }
+            else if (p.dip < up_line) { p.dip = f.count - 1; owe(p, f, -1); }
+        }
+    }
+    static void push_files(Panel& p, const Files& f) {
+        list_changes(p, f);
+        if (f.middle >= 0) { flip(p, f.load >= 0 ? f.load : f.key + f.middle); return; }
+        if (p.dip == up_line) { flip(p, f.up); p.dip = 0; return; }
+        flip(p, f.key + p.dip);
+        if (p.shown.text[f.line + p.dip][0] == '>') p.dip = 0; // a folder: its first line next
     }
     static bool input(void* me, const sample_screen_input_t* in) {
         auto& p = self(me);
@@ -740,7 +946,9 @@ template <const Spec& spec> struct Companion {
         switch (in->kind) {
         case SAMPLE_SCREEN_STEP: turn_page(p, in->value > 0 ? 1 : -1); return true;
         case SAMPLE_SCREEN_WHEEL: // Shift + Minus / Plus never comes: the host's undo and redo (Melodee)
-            if (in->shift && spec.jump > 1) turn_page(p, in->value * spec.jump);
+            if (pg.files && (pg.files->middle >= 0 || !in->shift)) wheel_files(p, *pg.files, in->value, in->shift);
+            else if (in->shift && spec.jump == by_section) turn_section(p, in->value);
+            else if (in->shift && spec.jump > 1) turn_page(p, in->value * spec.jump);
             else if (pg.programs) {
                 sample_companion_program_t now;
                 const int at = program(p, now), next = std::clamp(at + in->value * (in->shift ? 10 : 1), 0, std::max(0, int(now.count) - 1));
@@ -748,11 +956,16 @@ template <const Spec& spec> struct Companion {
                     p.asked = next, p.asked_from = now.current;
                     p.host->select_program(p.host->host, next);
                 }
-            } else if (pg.side == Side::Dips) p.dip = step_dip(spec.dips, p.dip, in->value);
+            } else if (pg.steps) p.dip = std::clamp(p.dip + in->value, 0, pg.steps->count - 1);
+            else if (pg.side == Side::Dips) p.dip = step_dip(spec.dips, p.dip, in->value);
             else p.row = std::clamp(p.row + in->value, 0, pg.rows - 1);
             return true;
         case SAMPLE_SCREEN_PUSH:
-            flip(p, pg.side == Side::Dips ? spec.dips[p.dip].handle : pg.push >= 0 ? pg.push : spec.push);
+            if (pg.files) { push_files(p, *pg.files); return true; }
+            if (pg.steps) { flip(p, pg.steps->at(p.dip)); return true; }
+            if (pg.side != Side::Dips && pg.push < 0 && spec.push < 0) { // no main switch: the first one in the row
+                if (pg.rows) for (const Control& c : pg.row[p.row]) if (c.kind == Kind::Switch || c.kind == Kind::Foot) { flip(p, c.handle); break; }
+            } else flip(p, pg.side == Side::Dips ? spec.dips[p.dip].handle : pg.push >= 0 ? pg.push : spec.push);
             return true;
         default: return false;
         }
@@ -770,9 +983,20 @@ template <const Spec& spec> struct Companion {
 
 // For tools/describe.cpp: which parameters the panel shows, and where.
 inline void describe(const Spec& spec) {
+    std::printf("-2\t%d\tparameters\n", spec.params);
     for (int i = 0; i < spec.page_count; ++i) {
         const Page& pg = spec.pages[i];
         if (pg.side == Side::Dips) { for (int d = 0; d < 16; ++d) if (spec.dips[d].handle >= 0) std::printf("%d\t%s\t%s\n", spec.dips[d].handle, pg.tab, spec.dips[d].legend); continue; }
+        if (pg.steps) for (int d = 0; d < pg.steps->count; ++d) std::printf("%d\t%s\tStep %d\n", pg.steps->at(d), pg.tab, d + 1);
+        if (pg.files) {
+            const Files& f = *pg.files;
+            for (int d = 0; d < f.count; ++d) {
+                if (f.line != f.key) std::printf("%d\t%s\tLine %d\n", f.line + d, pg.tab, d + 1); // some press the line itself
+                std::printf("%d\t%s\tKey %d\n", f.key + d, pg.tab, d + 1);
+            }
+            const int more[] {f.path, f.up, f.back, f.on, f.load};
+            for (int h : more) if (h >= 0) std::printf("%d\t%s\tFiles\n", h, pg.tab);
+        }
         int total = pg.banner_height;
         for (int r = 0; r < pg.rows; ++r) total += pg.height[r];
         if (total > 220) std::printf("-1\t%s\tHeight\t%d\n", pg.tab, total); // draw_page() would show it as the strip on the MPC

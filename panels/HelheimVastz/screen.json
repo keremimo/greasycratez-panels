@@ -1,0 +1,30 @@
+{
+  "name": "HelheimVastz Panel",
+  "author": "Kerem Kilic (Ellic Studio); HelheimVastz and its look by GreasyCratez",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Hlvz",
+    "name": "HelheimVastz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Output"},
+    {"index": 1, "name": "Mix", "steps": 100},
+    {"index": 2, "name": "Width", "steps": 200},
+    {"index": 3, "name": "Delay"},
+    {"index": 4, "name": "Warp"},
+    {"index": 5, "name": "Sync", "steps": 3},
+    {"index": 6, "name": "Feedback"},
+    {"index": 7, "name": "Density"},
+    {"index": 8, "name": "Mod Rate"},
+    {"index": 9, "name": "Mod Depth", "steps": 100},
+    {"index": 10, "name": "High Cut"},
+    {"index": 11, "name": "Low Cut"},
+    {"index": 12, "name": "Realm", "steps": 8},
+    {"index": 13, "name": "Clear", "steps": 1},
+    {"index": 14, "name": "Hold", "steps": 1},
+    {"index": 15, "name": "Duck", "steps": 100}
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Alloyz Panel",
+  "author": "GreasyCratez; panel kit by Kerem Kilic (Ellic Studio)",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "GAlY",
+    "name": "Alloyz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Mix", "steps": 100},
+    {"index": 2, "name": "Balance", "steps": 200},
+    {"index": 3, "name": "Active", "steps": 1},
+    {"index": 4, "name": "Freq"},
+    {"index": 5, "name": "Track", "steps": 200},
+    {"index": 6, "name": "Glide"},
+    {"index": 7, "name": "Double", "steps": 2},
+    {"index": 8, "name": "Rate"},
+    {"index": 9, "name": "Depth"},
+    {"index": 10, "name": "Sense"},
+    {"index": 11, "name": "Wave", "steps": 3},
+    {"index": 12, "name": "FM", "steps": 100},
+    {"index": 13, "name": "Ratio", "steps": 3},
+    {"index": 14, "name": "Feedback", "steps": 80},
+    {"index": 15, "name": "Range", "steps": 1},
+    {"index": 16, "name": "Drift", "steps": 100},
+    {"index": 17, "name": "Skew", "steps": 100},
+    {"index": 18, "name": "Bleed", "steps": 100},
+    {"index": 19, "name": "Step", "steps": 100},
+    {"index": 20, "name": "Spread", "steps": 100},
+    {"index": 21, "name": "Fold", "steps": 100},
+    {"index": 22, "name": "Loop", "steps": 2},
+    {"index": 23, "name": "Bend", "steps": 1}
+  ]
+}

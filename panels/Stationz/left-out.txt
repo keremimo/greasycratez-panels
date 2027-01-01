@@ -1,0 +1,3 @@
+#30 Status: only shown on its own screen: a light, a meter or a line of text
+#100-719 L1 Inst ROM .. L4 Cord 24 Amt: one layer of many: the panel sets the one picked, as the plug-in's own screen does
+#875 Status Detail: only shown on its own screen: a light, a meter or a line of text

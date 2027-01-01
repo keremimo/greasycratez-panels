@@ -1,0 +1,36 @@
+{
+  "name": "Spirez Panel",
+  "author": "GreasyCratez; panel kit by Kerem Kilic (Ellic Studio)",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Sprz",
+    "name": "Spirez",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Length"},
+    {"index": 2, "name": "Frequency"},
+    {"index": 3, "name": "Mode", "steps": 2},
+    {"index": 4, "name": "Mix"},
+    {"index": 5, "name": "Preset", "steps": 8},
+    {"index": 6, "name": "Filter"},
+    {"index": 7, "name": "Stretch", "steps": 1},
+    {"index": 8, "name": "Activate", "steps": 1},
+    {"index": 9, "name": "Morph"},
+    {"index": 10, "name": "Reso"},
+    {"index": 11, "name": "Width"},
+    {"index": 12, "name": "Lo Cut"},
+    {"index": 13, "name": "Tails", "steps": 1},
+    {"index": 14, "name": "Xtal"},
+    {"index": 15, "name": "Jitter"},
+    {"index": 16, "name": "Addr"},
+    {"index": 17, "name": "Rot"},
+    {"index": 18, "name": "Squeal"},
+    {"index": 19, "name": "Starve"},
+    {"index": 20, "name": "Matrix", "steps": 2},
+    {"index": 21, "name": "Bend", "steps": 1}
+  ]
+}

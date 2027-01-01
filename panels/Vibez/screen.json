@@ -1,0 +1,36 @@
+{
+  "name": "Vibez Panel",
+  "author": "GreasyCratez; panel kit by Kerem Kilic (Ellic Studio)",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Vibz",
+    "name": "Vibez",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Speed"},
+    {"index": 2, "name": "Volume"},
+    {"index": 3, "name": "Mode", "steps": 1},
+    {"index": 4, "name": "Intensity"},
+    {"index": 5, "name": "Engage", "steps": 1},
+    {"index": 6, "name": "Mix"},
+    {"index": 7, "name": "Throb"},
+    {"index": 8, "name": "Drive"},
+    {"index": 9, "name": "Stereo"},
+    {"index": 10, "name": "Tone"},
+    {"index": 11, "name": "Sync", "steps": 1},
+    {"index": 12, "name": "Division", "steps": 9},
+    {"index": 13, "name": "Ramp"},
+    {"index": 14, "name": "Flicker"},
+    {"index": 15, "name": "Sticky Cell"},
+    {"index": 16, "name": "Feedback"},
+    {"index": 17, "name": "Mains"},
+    {"index": 18, "name": "Audio Lamp"},
+    {"index": 19, "name": "Starve"},
+    {"index": 20, "name": "Caps", "steps": 2},
+    {"index": 21, "name": "Bend", "steps": 1}
+  ]
+}

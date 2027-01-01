@@ -1,0 +1,3 @@
+#242-321 Step1 Type .. Step16 Length: one step of many: the panel sets the one picked, as the plug-in's own screen does
+#348-411 Graph 0 .. Graph 63: where a finger is on a touch plate: the plug-in has no value to show for it
+#412-416 Text title .. Text playname: only shown on its own screen: a light, a meter or a line of text

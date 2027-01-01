@@ -1,0 +1,42 @@
+{
+  "name": "GildedEcho Panel",
+  "author": "GreasyCratez; panel kit by Kerem Kilic (Ellic Studio)",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "G7zz",
+    "name": "Gilded Echo",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Time L"},
+    {"index": 2, "name": "Feed L"},
+    {"index": 3, "name": "Div L", "steps": 2},
+    {"index": 4, "name": "Mod L"},
+    {"index": 5, "name": "Time R"},
+    {"index": 6, "name": "Feed R"},
+    {"index": 7, "name": "Div R", "steps": 2},
+    {"index": 8, "name": "Mod R"},
+    {"index": 9, "name": "Path", "steps": 2},
+    {"index": 10, "name": "Tone"},
+    {"index": 11, "name": "Mix"},
+    {"index": 12, "name": "Rate L"},
+    {"index": 13, "name": "Rate R"},
+    {"index": 14, "name": "Wave L", "steps": 2},
+    {"index": 15, "name": "Wave R", "steps": 2},
+    {"index": 16, "name": "Phase", "steps": 2},
+    {"index": 17, "name": "Clock", "steps": 1},
+    {"index": 18, "name": "Active", "steps": 1},
+    {"index": 19, "name": "Trails", "steps": 1},
+    {"index": 20, "name": "Wear"},
+    {"index": 21, "name": "Jitter"},
+    {"index": 22, "name": "Drive"},
+    {"index": 23, "name": "Smear"},
+    {"index": 24, "name": "Bleed"},
+    {"index": 25, "name": "Starve"},
+    {"index": 26, "name": "Poles", "steps": 2},
+    {"index": 27, "name": "Bend", "steps": 1}
+  ]
+}

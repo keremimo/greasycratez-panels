@@ -1,0 +1,26 @@
+{
+  "name": "Reelz Panel",
+  "author": "GreasyCratez; panel kit by Kerem Kilic (Ellic Studio)",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Gc3p",
+    "name": "Reelz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Wow"},
+    {"index": 2, "name": "Flutter"},
+    {"index": 3, "name": "Hiss"},
+    {"index": 4, "name": "Mix"},
+    {"index": 5, "name": "Deck", "steps": 3},
+    {"index": 6, "name": "Calibration", "steps": 3},
+    {"index": 7, "name": "Drive"},
+    {"index": 8, "name": "Headroom", "steps": 2},
+    {"index": 9, "name": "Bias"},
+    {"index": 10, "name": "Enhance"},
+    {"index": 11, "name": "Width"}
+  ]
+}

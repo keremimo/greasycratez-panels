@@ -1,0 +1,37 @@
+{
+  "name": "Moltenz Panel",
+  "author": "GreasyCratez; panel kit by Kerem Kilic (Ellic Studio)",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Mltn",
+    "name": "Moltenz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Out Trim"},
+    {"index": 1, "name": "Level"},
+    {"index": 2, "name": "High"},
+    {"index": 3, "name": "Low"},
+    {"index": 4, "name": "Middle"},
+    {"index": 5, "name": "Mid Freq"},
+    {"index": 6, "name": "Dist"},
+    {"index": 7, "name": "Engage", "steps": 1},
+    {"index": 8, "name": "Tight"},
+    {"index": 9, "name": "Gate"},
+    {"index": 10, "name": "Sub Blend"},
+    {"index": 11, "name": "Blend"},
+    {"index": 12, "name": "Mode", "steps": 1},
+    {"index": 13, "name": "Fizz"},
+    {"index": 14, "name": "Stack", "steps": 1},
+    {"index": 15, "name": "Howl"},
+    {"index": 16, "name": "Ring"},
+    {"index": 17, "name": "Melt"},
+    {"index": 18, "name": "Wander"},
+    {"index": 19, "name": "Embers"},
+    {"index": 20, "name": "Cold Jt"},
+    {"index": 21, "name": "Clip", "steps": 2},
+    {"index": 22, "name": "Bend", "steps": 1}
+  ]
+}

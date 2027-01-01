@@ -1,0 +1,1 @@
+#80-84 Lamp 1 .. Lamp 5: only shown on its own screen: a light, a meter or a line of text

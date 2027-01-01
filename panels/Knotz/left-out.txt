@@ -1,0 +1,2 @@
+#29-31 Status .. Loop Time: only shown on its own screen: a light, a meter or a line of text
+#32-46 A Pitch .. C Feed: one head of many: the panel sets the one picked, as the plug-in's own screen does

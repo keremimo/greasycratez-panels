@@ -1,0 +1,34 @@
+#37-49 S1 Pitch .. S1 FX On: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#51-54 S1 Solo .. S1 Lock: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#56-68 S2 Pitch .. S2 FX On: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#70-73 S2 Solo .. S2 Lock: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#75-87 S3 Pitch .. S3 FX On: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#89-92 S3 Solo .. S3 Lock: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#94-106 S4 Pitch .. S4 FX On: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#108-111 S4 Solo .. S4 Lock: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#113-125 S5 Pitch .. S5 FX On: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#127-130 S5 Solo .. S5 Lock: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#132-144 S6 Pitch .. S6 FX On: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#146-149 S6 Solo .. S6 Lock: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#151-163 S7 Pitch .. S7 FX On: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#165-168 S7 Solo .. S7 Lock: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#170-182 S8 Pitch .. S8 FX On: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#184-187 S8 Solo .. S8 Lock: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#189-201 S9 Pitch .. S9 FX On: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#203-206 S9 Solo .. S9 Lock: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#208-220 S10 Pitch .. S10 FX On: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#222-225 S10 Solo .. S10 Lock: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#227-239 S11 Pitch .. S11 FX On: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#241-244 S11 Solo .. S11 Lock: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#246-258 S12 Pitch .. S12 FX On: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#260-263 S12 Solo .. S12 Lock: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#265-277 S13 Pitch .. S13 FX On: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#279-282 S13 Solo .. S13 Lock: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#284-296 S14 Pitch .. S14 FX On: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#298-301 S14 Solo .. S14 Lock: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#303-315 S15 Pitch .. S15 FX On: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#317-320 S15 Solo .. S15 Lock: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#322-334 S16 Pitch .. S16 FX On: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#336-339 S16 Solo .. S16 Lock: one slice of many: the panel sets the one picked, as the plug-in's own screen does
+#382-384 Status .. Sample Info: only shown on its own screen: a light, a meter or a line of text
+#385-480 Wave 1 .. Mark 32: where a finger is on a touch plate: the plug-in has no value to show for it

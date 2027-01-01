@@ -1,0 +1,6 @@
+#103-204 t_bpm .. t_fd: only shown on its own screen: a light, a meter or a line of text
+#205 t_fop: where a finger is on a touch plate: the plug-in has no value to show for it
+#206-207 t_ffr .. t_freal: only shown on its own screen: a light, a meter or a line of text
+#208-213 t_ftp0 .. t_ftp5: where a finger is on a touch plate: the plug-in has no value to show for it
+#214 t_cd: only shown on its own screen: a light, a meter or a line of text
+#215-222 t_cop .. t_ctp6: where a finger is on a touch plate: the plug-in has no value to show for it

@@ -1,0 +1,5 @@
+#154 Sample Name: only shown on its own screen: a light, a meter or a line of text
+#155 Motion Name: on no page of its own screen: what a touch plate or a hand-drawn picture there sets
+#156 Status: only shown on its own screen: a light, a meter or a line of text
+#158 Sample Info: only shown on its own screen: a light, a meter or a line of text
+#166-292 Depth Gauge .. Env 6 20: where a finger is on a touch plate: the plug-in has no value to show for it

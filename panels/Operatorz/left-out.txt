@@ -1,0 +1,6 @@
+#147 A Algorithm: only shown on its own screen: a light, a meter or a line of text
+#148-345 A Feedback .. A6 Touch Depth: one operator of one channel of many: the panel sets the one picked, as the plug-in's own screen does
+#346 B Algorithm: only shown on its own screen: a light, a meter or a line of text
+#347-544 B Feedback .. B6 Touch Depth: one operator of one channel of many: the panel sets the one picked, as the plug-in's own screen does
+#545-578 Name A .. Voice Name 32: only shown on its own screen: a light, a meter or a line of text
+#579-590 Meter A1 .. Meter B6: where a finger is on a touch plate: the plug-in has no value to show for it

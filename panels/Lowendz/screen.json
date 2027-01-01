@@ -1,0 +1,35 @@
+{
+  "name": "Lowendz Panel",
+  "author": "GreasyCratez; panel kit by Kerem Kilic (Ellic Studio)",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Lwnd",
+    "name": "Lowendz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Dry"},
+    {"index": 2, "name": "Effect"},
+    {"index": 3, "name": "Ctrl 1"},
+    {"index": 4, "name": "Ctrl 2"},
+    {"index": 5, "name": "Voice", "steps": 8},
+    {"index": 6, "name": "Engage", "steps": 1},
+    {"index": 7, "name": "Tone"},
+    {"index": 8, "name": "Comp"},
+    {"index": 9, "name": "Drive"},
+    {"index": 10, "name": "Tight"},
+    {"index": 11, "name": "Punch"},
+    {"index": 12, "name": "Spread"},
+    {"index": 13, "name": "Slip"},
+    {"index": 14, "name": "Fuzz"},
+    {"index": 15, "name": "Clock"},
+    {"index": 16, "name": "Growl"},
+    {"index": 17, "name": "Starve"},
+    {"index": 18, "name": "Hum"},
+    {"index": 19, "name": "Divider", "steps": 2},
+    {"index": 20, "name": "Bend", "steps": 1}
+  ]
+}

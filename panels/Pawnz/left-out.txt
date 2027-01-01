@@ -1,0 +1,6 @@
+Now Playing: a line of text on the plug-in's own screen
+Meter: a lamp or a meter on the plug-in's own screen
+Surf Lamp: a lamp or a meter on the plug-in's own screen
+Picked Line: a piece of the picture on the plug-in's own screen
+Your * Is: a line of text on the plug-in's own screen
+Message: a line of text on the plug-in's own screen

@@ -1,0 +1,35 @@
+{
+  "name": "Consolez Panel",
+  "author": "GreasyCratez; panel kit by Kerem Kilic (Ellic Studio)",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Cnsl",
+    "name": "Consolez",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Dry"},
+    {"index": 2, "name": "Organ"},
+    {"index": 3, "name": "Mod"},
+    {"index": 4, "name": "Click"},
+    {"index": 5, "name": "Voice", "steps": 8},
+    {"index": 6, "name": "Engage", "steps": 1},
+    {"index": 7, "name": "Tone"},
+    {"index": 8, "name": "Drive"},
+    {"index": 9, "name": "Space"},
+    {"index": 10, "name": "Attack"},
+    {"index": 11, "name": "Sustain"},
+    {"index": 12, "name": "Spread"},
+    {"index": 13, "name": "Sag"},
+    {"index": 14, "name": "Ghost"},
+    {"index": 15, "name": "Flutter"},
+    {"index": 16, "name": "Clock"},
+    {"index": 17, "name": "Ring"},
+    {"index": 18, "name": "Burn"},
+    {"index": 19, "name": "Cap", "steps": 2},
+    {"index": 20, "name": "Bend", "steps": 1}
+  ]
+}

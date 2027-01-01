@@ -1,0 +1,7 @@
+* Now: a line of text on the plug-in's own screen
+Axis: a piece of the picture on the plug-in's own screen
+Heard: a line of text on the plug-in's own screen
+In ?: a lamp or a meter on the plug-in's own screen
+Out ?: a lamp or a meter on the plug-in's own screen
+Up *: a piece of the picture on the plug-in's own screen
+Down *: a piece of the picture on the plug-in's own screen

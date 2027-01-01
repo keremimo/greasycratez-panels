@@ -1,0 +1,41 @@
+{
+  "name": "Gusherz Panel",
+  "author": "GreasyCratez; panel kit by Kerem Kilic (Ellic Studio)",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Gshz",
+    "name": "Gusherz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Dry", "steps": 100},
+    {"index": 2, "name": "Wet", "steps": 100},
+    {"index": 3, "name": "Rate"},
+    {"index": 4, "name": "Depth", "steps": 100},
+    {"index": 5, "name": "Tone", "steps": 100},
+    {"index": 6, "name": "Grit", "steps": 100},
+    {"index": 7, "name": "Time L"},
+    {"index": 8, "name": "Feedback", "steps": 100},
+    {"index": 9, "name": "Time R"},
+    {"index": 10, "name": "Space", "steps": 100},
+    {"index": 11, "name": "Tap", "steps": 1},
+    {"index": 12, "name": "On", "steps": 1},
+    {"index": 13, "name": "Voice", "steps": 3},
+    {"index": 14, "name": "Route", "steps": 2},
+    {"index": 15, "name": "Sync", "steps": 2},
+    {"index": 16, "name": "Oil", "steps": 100},
+    {"index": 17, "name": "Slip", "steps": 100},
+    {"index": 18, "name": "Drag", "steps": 100},
+    {"index": 19, "name": "Leak", "steps": 100},
+    {"index": 20, "name": "Spark", "steps": 100},
+    {"index": 21, "name": "Flood", "steps": 100},
+    {"index": 22, "name": "Swap", "steps": 100},
+    {"index": 23, "name": "Gear", "steps": 2},
+    {"index": 24, "name": "Bend", "steps": 1},
+    {"index": 25, "name": "Touch X"},
+    {"index": 26, "name": "Touch"}
+  ]
+}

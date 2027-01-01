@@ -1,0 +1,35 @@
+{
+  "name": "Stringz Panel",
+  "author": "GreasyCratez; panel kit by Kerem Kilic (Ellic Studio)",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Stgz",
+    "name": "Stringz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Dry"},
+    {"index": 2, "name": "Effect"},
+    {"index": 3, "name": "Ctrl 1"},
+    {"index": 4, "name": "Ctrl 2"},
+    {"index": 5, "name": "Voice", "steps": 8},
+    {"index": 6, "name": "Engage", "steps": 1},
+    {"index": 7, "name": "Tone"},
+    {"index": 8, "name": "Ensemble"},
+    {"index": 9, "name": "Attack"},
+    {"index": 10, "name": "Space"},
+    {"index": 11, "name": "Spread"},
+    {"index": 12, "name": "Hold", "steps": 1},
+    {"index": 13, "name": "Rosin"},
+    {"index": 14, "name": "Drift"},
+    {"index": 15, "name": "Clock"},
+    {"index": 16, "name": "Ghost"},
+    {"index": 17, "name": "Starve"},
+    {"index": 18, "name": "Flutter"},
+    {"index": 19, "name": "Voicing", "steps": 2},
+    {"index": 20, "name": "Bend", "steps": 1}
+  ]
+}

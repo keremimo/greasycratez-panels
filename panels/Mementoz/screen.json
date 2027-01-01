@@ -1,0 +1,42 @@
+{
+  "name": "Mementoz Panel",
+  "author": "GreasyCratez; panel kit by Kerem Kilic (Ellic Studio)",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Mmtz",
+    "name": "Mementoz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Output"},
+    {"index": 1, "name": "Blend"},
+    {"index": 2, "name": "Level"},
+    {"index": 3, "name": "Feedback"},
+    {"index": 4, "name": "Chorus / Vibrato"},
+    {"index": 5, "name": "Depth"},
+    {"index": 6, "name": "Delay"},
+    {"index": 7, "name": "Engage", "steps": 1},
+    {"index": 8, "name": "Sync", "steps": 1},
+    {"index": 9, "name": "Division", "steps": 10},
+    {"index": 10, "name": "Long", "steps": 1},
+    {"index": 11, "name": "Tone"},
+    {"index": 12, "name": "Ducking"},
+    {"index": 13, "name": "Spread"},
+    {"index": 14, "name": "Tails", "steps": 1},
+    {"index": 15, "name": "Runaway", "steps": 1},
+    {"index": 16, "name": "Age"},
+    {"index": 17, "name": "Hiss"},
+    {"index": 18, "name": "Low Cut"},
+    {"index": 19, "name": "Clock Finger"},
+    {"index": 20, "name": "Leak"},
+    {"index": 21, "name": "Starve"},
+    {"index": 22, "name": "Bias"},
+    {"index": 23, "name": "Bleed"},
+    {"index": 24, "name": "Pump"},
+    {"index": 25, "name": "Chips", "steps": 2},
+    {"index": 26, "name": "Bend", "steps": 1},
+    {"index": 27, "name": "Overload"}
+  ]
+}

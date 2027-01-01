@@ -1,0 +1,2 @@
+#57 Running: only shown on its own screen: a light, a meter or a line of text
+#66-68 Parents .. Breed Hint: only shown on its own screen: a light, a meter or a line of text

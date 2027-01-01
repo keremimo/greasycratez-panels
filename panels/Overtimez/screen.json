@@ -1,7 +1,7 @@
 {
   "name": "Overtimez Panel",
   "author": "Kerem Kilic (Ellic Studio); Overtimez and its look by GreasyCratez",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "sdk": 1,
   "library": "screen-aarch64.so",
   "plugin": {
@@ -55,6 +55,7 @@
     {"index": 42, "name": "Dropout"},
     {"index": 43, "name": "Loopback"},
     {"index": 44, "name": "Diodes", "steps": 2},
-    {"index": 45, "name": "Bend", "steps": 1}
+    {"index": 45, "name": "Bend", "steps": 1},
+    {"index": 46, "name": "Feel", "steps": 2}
   ]
 }

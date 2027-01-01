@@ -1,0 +1,30 @@
+{
+  "name": "Shufflez Panel",
+  "author": "GreasyCratez; panel kit by Kerem Kilic (Ellic Studio)",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Shfz",
+    "name": "Shufflez",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Fragment"},
+    {"index": 2, "name": "Delay"},
+    {"index": 3, "name": "Density"},
+    {"index": 4, "name": "Feedback"},
+    {"index": 5, "name": "Pitch In"},
+    {"index": 6, "name": "Pitch Out"},
+    {"index": 7, "name": "Rand Pitch"},
+    {"index": 8, "name": "Envelope"},
+    {"index": 9, "name": "Stereo"},
+    {"index": 10, "name": "Reverse"},
+    {"index": 11, "name": "Rand Size"},
+    {"index": 12, "name": "Freeze", "steps": 1},
+    {"index": 13, "name": "Mix"},
+    {"index": 14, "name": "Glide"},
+    {"index": 15, "name": "Wander"}
+  ]
+}

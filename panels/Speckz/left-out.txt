@@ -1,0 +1,10 @@
+#9-15 1 Source .. 1 Scatter: one lane of many: the panel sets the one picked, as the plug-in's own screen does
+#17-28 1 Pan .. 2 Scatter: one lane of many: the panel sets the one picked, as the plug-in's own screen does
+#30-41 2 Pan .. 3 Scatter: one lane of many: the panel sets the one picked, as the plug-in's own screen does
+#43-54 3 Pan .. 4 Scatter: one lane of many: the panel sets the one picked, as the plug-in's own screen does
+#56-67 4 Pan .. 5 Scatter: one lane of many: the panel sets the one picked, as the plug-in's own screen does
+#69-80 5 Pan .. 6 Scatter: one lane of many: the panel sets the one picked, as the plug-in's own screen does
+#82-93 6 Pan .. 7 Scatter: one lane of many: the panel sets the one picked, as the plug-in's own screen does
+#95-106 7 Pan .. 8 Scatter: one lane of many: the panel sets the one picked, as the plug-in's own screen does
+#108-128 8 Pan .. 8 Rate: one lane of many: the panel sets the one picked, as the plug-in's own screen does
+#186-239 Light Step .. Lane 8 Sound: only shown on its own screen: a light, a meter or a line of text

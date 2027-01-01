@@ -1,0 +1,1 @@
+#33-34 Status .. Time: only shown on its own screen: a light, a meter or a line of text

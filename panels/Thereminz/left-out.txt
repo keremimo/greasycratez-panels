@@ -1,0 +1,4 @@
+#76-77 Note .. Cents: only shown on its own screen: a light, a meter or a line of text
+#78-88 Field Lines .. Record Lamp: where a finger is on a touch plate: the plug-in has no value to show for it
+#89 Loops Kept: only shown on its own screen: a light, a meter or a line of text
+#90-218 Loop Place .. Trace 4 32: where a finger is on a touch plate: the plug-in has no value to show for it

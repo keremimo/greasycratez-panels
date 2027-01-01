@@ -1,0 +1,2 @@
+#123-442 1 B1 S1 Vel .. 2 B4 S8 Fil: one step of many: the panel sets the one picked, as the plug-in's own screen does
+#443-506 1 Tape 1 .. 2 Tape 32: only shown on its own screen: a light, a meter or a line of text

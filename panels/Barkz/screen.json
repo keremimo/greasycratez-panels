@@ -1,0 +1,38 @@
+{
+  "name": "Barkz Panel",
+  "author": "Kerem Kilic (Ellic Studio); Barkz and its look by GreasyCratez",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "Brkz",
+    "name": "Barkz",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Blend", "steps": 100},
+    {"index": 2, "name": "Mid"},
+    {"index": 3, "name": "Character", "steps": 100},
+    {"index": 4, "name": "Drive", "steps": 100},
+    {"index": 5, "name": "Low"},
+    {"index": 6, "name": "High"},
+    {"index": 7, "name": "+10 dB", "steps": 1},
+    {"index": 8, "name": "-20 dB", "steps": 1},
+    {"index": 9, "name": "Bite", "steps": 1},
+    {"index": 10, "name": "Speaker", "steps": 1},
+    {"index": 11, "name": "Engage", "steps": 1},
+    {"index": 12, "name": "Input"},
+    {"index": 13, "name": "Low Keep", "steps": 100},
+    {"index": 14, "name": "Sag", "steps": 100},
+    {"index": 15, "name": "Gate", "steps": 100},
+    {"index": 16, "name": "Cold Bias", "steps": 100},
+    {"index": 17, "name": "Cone Rattle", "steps": 100},
+    {"index": 18, "name": "Hum Leak", "steps": 100},
+    {"index": 19, "name": "Howl", "steps": 100},
+    {"index": 20, "name": "Arcing", "steps": 100},
+    {"index": 21, "name": "Bad Rectifier", "steps": 100},
+    {"index": 22, "name": "Era Drift", "steps": 100},
+    {"index": 23, "name": "Bend", "steps": 1}
+  ]
+}

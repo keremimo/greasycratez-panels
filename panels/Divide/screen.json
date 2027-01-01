@@ -1,0 +1,34 @@
+{
+  "name": "Divide Panel",
+  "author": "GreasyCratez; panel kit by Kerem Kilic (Ellic Studio)",
+  "version": "0.3.0",
+  "sdk": 1,
+  "library": "screen-aarch64.so",
+  "plugin": {
+    "vst2": "GxDP",
+    "name": "Divide",
+    "vendor": "GreasyCratez"
+  },
+  "params": [
+    {"index": 0, "name": "Level"},
+    {"index": 1, "name": "Rate"},
+    {"index": 2, "name": "Depth"},
+    {"index": 3, "name": "Tone"},
+    {"index": 4, "name": "Symmetry"},
+    {"index": 5, "name": "Shape", "steps": 7},
+    {"index": 6, "name": "Mode", "steps": 3},
+    {"index": 7, "name": "Multiply", "steps": 2},
+    {"index": 8, "name": "Sense"},
+    {"index": 9, "name": "Envelope", "steps": 2},
+    {"index": 10, "name": "Clock", "steps": 1},
+    {"index": 11, "name": "Active", "steps": 1},
+    {"index": 12, "name": "Split"},
+    {"index": 13, "name": "Sag"},
+    {"index": 14, "name": "Chase"},
+    {"index": 15, "name": "Steps"},
+    {"index": 16, "name": "Bleed"},
+    {"index": 17, "name": "Bias"},
+    {"index": 18, "name": "Lamp", "steps": 2},
+    {"index": 19, "name": "Bend", "steps": 1}
+  ]
+}

@@ -2,3 +2,6 @@ build/
 dist/
 .DS_Store
 __pycache__/
+# What plug-ins under test write beside themselves
+/MPC Documents/
+/* Captures/

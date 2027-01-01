@@ -1,0 +1,2 @@
+#67 Chord Name: only shown on its own screen: a light, a meter or a line of text
+#68-226 Water 1 01 .. Spark 31: where a finger is on a touch plate: the plug-in has no value to show for it

@@ -1,0 +1,5 @@
+#146-153 Touch X .. Light 3 Y: where a finger is on a touch plate: the plug-in has no value to show for it
+#154-155 Lit .. Memory Lit: on no page of its own screen: what a touch plate or a hand-drawn picture there sets
+#156-208 Glow A .. Wave 47: where a finger is on a touch plate: the plug-in has no value to show for it
+#217-238 Status .. Info 8: where a finger is on a touch plate: the plug-in has no value to show for it
+#243-246 Layer Name A .. Layer Name D: where a finger is on a touch plate: the plug-in has no value to show for it
